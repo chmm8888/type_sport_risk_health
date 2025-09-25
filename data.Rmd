@@ -1,0 +1,27 @@
+---
+title: "Importation des fichiers"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r cars}
+#IMPORTATION DE LA BASE DE DONNÉES 
+#2001
+HS_2001<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2001.csv",sep = ",")
+
+#2007-2008
+HS_2007_2008<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2007_2008.csv",sep = ",")
+
+#2013-2014 
+HS_2013_2014<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2013_2014.csv",sep = ",")
+
+```
+
+
+

@@ -1,0 +1,1065 @@
+---
+title: "Analyse descriptive"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+#IMPORTER LES TROIS BD
+#rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/data.rmd")
+#rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/variables_selectionne.rmd")
+```
+
+
+VARIABLES DÉPENDANTES 
+```{r}
+###ALCOOL 
+
+#LES LIMITES DE CONSOMMATION D'ALCOOL SUGGERER PEUVENT DIFFÉRER SELON L'ORGANISME ET DANS LE TEMPS. PAR EXEMPLE, ELLES SONT PLUS STRICTE POUR LE CCDUS (2023) PAR RAPPORT À CELLE UTILISÉ PAR INSPQ (2016) DANS SON RAPPPORT "PORTRAIT DE LA CONSOMMATION D'ALCOOL 2000 À 2015" QUI EST EN FAIT LES MÊMES LIMITES PRÉSENTÉ PAR SANTÉ CANADA DANS SON SITE À JOUR (2025)  
+
+##RECOMMANDATION MOINS STRICTE : INSPQ / SANTÉ CANADA
+
+#HOMME : MAXIMUM 15 VERRES PAR SEMAINE (3 VERRES PAR JOURS), FEMMES : MAXIMUM 15 VERRES PAR SEMAINE (3 VERRES PAR JOURS), ÉVITER CONSOMMATION EN ÉTANT ENCEINTE ET JEUNE (AGE NON DÉFINI - IL Y AUSSI L'ÂGE LEGAL DE L'ALCOOL QUI EXISTE ET DIFF ENTRE PROVINCE : C'est donc dire qu'à l'heure actuelle au pays, l'AMLB est fixé à 18 ans en Alberta, au Manitoba et au Québec, et à 19 ans dans les autres provinces et territoires.) : MAXIMUM 2 VERRES PAR SEMAINE 
+
+##RECOMMANDATION STRICTE : CCDUS 
+
+#CONTINUUM DE RISQUE QUI EST LE MÊME  PEUT IMPORTE LE GENRE : 
+
+#RISQUE FAIBLE : 1 A 2 VERRES PAR SEMAINE
+#RISQUE MODERE : MAXIMUM 3 A 6 VERRES PAR SEMAINE
+#RISQUE DE PLUS EN PLUS ELEVE : 7 VERRES PAR SEMAINE OU PLUS 
+#RISQUE NULLE : 0 VERRE PAR SEMAINE (CE QUI EST RECOMMENDÉ AU MIEUX)
+#DANGER POUR FEMME ENCEINTE
+
+# VARIABLE INITIAL CHOISI : FREQUENCE ALCOOL AU COURS DES 3 DERNIERS MOIS 
+#  1  = < 1 FOIS/MOIS           
+#  2  = 1 FOIS/MOIS             
+#  3  = 2-3 FOIS/MOIS          
+#  4  = 1 FOIS/SEMAINE          
+#  5  = 2-3 FOIS/SEMAINE      
+#  6  = 4-6 FOIS/SEMAINE       
+#  7  = CHAQUE JOUR             
+# 96  = SANS OBJET              
+# 97  = NE SAIT PAS             
+# 98  = REFUS                   
+# 99  = NON DÉCLARÉ  
+#NOTE !!!!! : CETTE VARIABLE N'EST PAS SUR LE NOMBRE DE VERRE CONSOMMÉ MAIS LE NOMBRE DE FOIS AYANT PRIS DE L'ALCOOL. CETTE NUANCE EST IMPORTANTE, CAR UNE PERSONNE POURRAIT PRENDRE DE L'ALCOOL UNE FOIS PAR JOUR MAIS UN SEUL VERRE, ALORS QUE D'AUTRE POURRAIT EN PRENDRE UNE FOIS PAR MOIS MAIS DE MANIÈRE ABUSIVE. 
+
+#VARIABLE FINALE CHOISI : IDÉALEMENT LA VARIABLE QUI AURAIT ÉTÉ CHOISI EST LA CONSOMATION D'ALCOOL PAR SEMAINE QUI EST DISPONIBLE DANS CHACUN DES TROIS BD. PAR CONTRE, ON S'EST APPERCU EN COURS DE ROUTE QUE CETTE VARIABLE N,ÉTAIT RÉPONDU PAR DES INDIVUD APPARTENANT À CERTAINES PROVINCES POUR 2007-2008 ET 2023-2014. JE N'AI PAS ÉTÉ EN MESURE DE SAVOIR LA RAISON, MAIS JE ME SUIS TOURNER VERS UNE AUTRE VARIABLE CELLE SUR LA Fréq. de consommation de 5 + verres. LES INFORMATIONS DE CETTE VARIABLE PERMETTRE DE CRÉER APPROXIMATIVEMENT UNE VARAIBLE SUR LA CONSOMMATION DE VERRE PAR SEMAINE, MAIS IL Y A DEUX LIMITES. D'ABORD, CETTE VARIABLE N'HARMONISE PAS PARFAITEMENT, AVEC LES RECOMMENDATION DU CCDUS. PAR EXEMPLE, LE FAIT DE CONSOMMER 5 VERRE OU PLUS 	2 À 3 FOIS/MOIS FAIT EN SORTE QU'EN MOYENNE LA PERSONNE CONSOMME 10 À 15 VERRE PAR MOIS ET DONC 10 OU 15 VERRES /4,348 NOMBRES DE SEMAINES EN MOYENNE PAR MOIS = 2,30 À 3,45 VERRES PAR SEMAINE ET DONC ON PEUT SE TROUVER À UN RISQUE FAIBLE RISQUE FAIBLE : 1 A 2 VERRES PAR SEMAINE OU À UN RISQUE MODERE : MAXIMUM 3 A 6 VERRES PAR SEMAINE. CETTE VARIABLE S'HARMONISE ENCORE MOINS BIEN AVEC LE CRITÈRE INSPQ_SC OU PAR EXEMPLE, ON RECOMMENDE MAXIMUM 10 VERRES (FEMMES) OU 15 VERRES (HOMMES) PAR SEMAINE, ALORS QUE LA CATÉGORIE AVEC LA CONSOMMATION D'ALCOOL LA PLUS EXCESSIVE EST 5 VERRES PLUS D'UNE FOIS PAR SEMAINE. AINSI, ON PEUT SUPPOSER QUE PLUSIEURS RESPECTERAIENT LES RECOMMENDATIONS DU INSPQ_SC, BIEN QU'ILS REPRÉSENTE LE GROUPE AVEC LA CONSOMMATION DE VERRE PAR SEMAINE LA PLUS DANGEREUSE POUR LA SANTÉ. DONC, LES VARIABLES SUIVANTES QUI SERONT CRÉER À PARTIR DE LA VARIABLE FRÉQUENCE DE CONSOMMATION DE 5 VERRES OU PLUS (2001 ET 2007-2008) ET 4 VERRES (FEMMES) ET 4 VERRES (HOMMES) (2013-2014) : 
+
+#  1 = JAMAIS
+#  2 = <1 FOIS/MOIS
+#  3 = 1 FOIS/MOIS
+#  4 = 2 À 3 FOIS/MOIS
+#  5 = 1 FOIS/SEMAINE
+#  6 = >1 FOIS/SEMAINE
+# 96 = SANS OBJET
+# 97 = NE SAIT PAS
+# 98 = REFUS
+# 99 = NON DÉCLARÉ
+
+
+#ET CELA TOUT EN INSPIRANT  D'UNE PART DES RECOMMENDATIONS DU CCDUS ET D'AUTRE PART DU INSPQ_SC ET DONC SANS S'Y CONFORMER PAR PARFAITEMENT 
+
+
+#RECODAGE : 
+#ALC_INSPQ_SC 
+#2001
+HS_2001_COURTE$ALC_INSPQ_SC_VF <- dplyr::case_when(
+  HS_2001_COURTE$ALCA_3 == 6 ~ "Consommation Excessive",
+  HS_2001_COURTE$ALCA_3 %in% c(1, 2, 3, 4, 5) ~ "Consommation Non-excessive",
+  is.na(HS_2001_COURTE$ALCA_3) ~ "NA"
+)
+
+#2007_2008
+HS_2007_2008_COURTE$ALC_INSPQ_SC_VF <- dplyr::case_when(
+  HS_2007_2008_COURTE$ALC_3 == 6 ~ "Consommation Excessive",
+  HS_2007_2008_COURTE$ALC_3 %in% c(1, 2, 3, 4, 5) ~ "Consommation Non-excessive",
+  is.na(HS_2007_2008_COURTE$ALC_3) ~ "NA"
+)
+
+#2013_2014
+HS_2013_2014_COURTE$ALC_INSPQ_SC_VF <- dplyr::case_when(
+  HS_2013_2014_COURTE$ALC_3 == 6 ~ "Consommation Excessive",
+  HS_2013_2014_COURTE$ALC_3 %in% c(1, 2, 3, 4, 5) ~ "Consommation Non-excessive",
+  is.na(HS_2013_2014_COURTE$ALC_3) ~ "NA"
+)
+
+
+#CONSOMMATION ESSENSIVE = ALCA_3 = 6 CONSOMMATION NON ESSENSIVE = ALCA_3 = 1,2,3,4,5  ET NA LE RESTE 
+
+
+#RESPECT_ALC_INSPQ_SC = 1 ET NON_RESPECTALC_INSPQ_SC = ET LE RESTE = NA 
+
+#2001
+HS_2001_COURTE$ALC_CCDUS_VF <- dplyr::case_when(
+  HS_2001_COURTE$ALCA_3 == 1 ~ "Risque Nul",
+  HS_2001_COURTE$ALCA_3 %in% c(2, 3) ~ "Risque Faible",
+  HS_2001_COURTE$ALCA_3 %in% c(4, 5) ~ "Risque Modéré",
+  HS_2001_COURTE$ALCA_3 == 6 ~ "Risque Élevé",
+  is.na(HS_2001_COURTE$ALCA_3) ~ "NA"
+)
+
+#2007_2008
+HS_2007_2008_COURTE$ALC_CCDUS_VF <- dplyr::case_when(
+  HS_2007_2008_COURTE$ALC_3 == 1 ~ "Risque Nul",
+  HS_2007_2008_COURTE$ALC_3 %in% c(2, 3) ~ "Risque Faible",
+  HS_2007_2008_COURTE$ALC_3 %in% c(4, 5) ~ "Risque Modéré",
+  HS_2007_2008_COURTE$ALC_3 == 6 ~ "Risque Élevé",
+  is.na(HS_2007_2008_COURTE$ALC_3) ~ "NA"
+)
+#2013_2014
+HS_2013_2014_COURTE$ALC_CCDUS_VF <- dplyr::case_when(
+  HS_2013_2014_COURTE$ALC_3 == 1 ~ "Risque Nul",
+  HS_2013_2014_COURTE$ALC_3 %in% c(2, 3) ~ "Risque Faible",
+  HS_2013_2014_COURTE$ALC_3 %in% c(4, 5) ~ "Risque Modéré",
+  HS_2013_2014_COURTE$ALC_3 == 6 ~ "Risque Élevé",
+  is.na(HS_2013_2014_COURTE$ALC_3) ~ "NA"
+)
+#RISQUE NULLE : ALC_3 = 1   RISQUE FAIBLE : ALC_3 = 2 ET 3, RISQUE MODÉRÉ ALC_3 = 4 ET 5 , RISQUE ÉLEVÉ :ALC_3 = 6, NA 
+
+```
+
+```{r}
+###FUMEUR
+## VARIABLE INTIAL : AVOIR FUMER AU MOINS 100 CIGARETTE DURANT SA VIE 
+#  1 = OUI            
+#  2 = NON            
+#  6 = SANS OBJET     
+#  7 = NE SAIT PAS    
+#  8 = REFUS          
+#  9 = NON DÉCLARÉ 
+#PROBLÈME :  LA DURÉE PLUS RISQUE SUR LA SANTÉ QUE LE NOMBRE DE CIGARETTE DONC ON NE PEUT PAS VRAIMENT CIBLÉ SI CE COMPORTEMENT DE FUMER AU MOINS 100 CIGARETTES DURANT SA VIE EST NOCIF POUR SA SANTÉ ÉTANT DONNÉ QU'IL PEUT ÊTRE NON FUMER ET QUE CE COMPROTEMENT NOCIFS ÉTAIT SEULEMENT POUR UNE COURTE DURÉE : https://www.tabac-info-service.fr/questions-reponses/04_questions-mises-en-ligne/a-combien-de-cigarette-par-semaine-notre-sante-est-elle-influencee
+#L'ALTERNATIVE EST D'AVOIR UNE VARIABLE PLUS BASÉ SUR LE GENRE DE FUMEUR, CELA GÉNÉRALISE MIEUX LA DURÉE ET AUSSI LA FRÉQUENCE DE LA PRISE DE CIGARETTE.  
+
+#VARIABLE FINAL : GENRE DE FUMEUR 
+#2001
+#  1 = FUMEUR RÉGULIER
+#  2 = FUMEUR OCCASIONNEL
+#  3 = TOUJOURS FUMEUR OCCASIONNEL
+#  4 = ANCIEN FUMEUR RÉGULIER
+#  5 = ANCIEN FUMEUR OCCASIONNEL
+#  6 = N'A JAMAIS FUMÉ
+# 96 = SANS OBJET
+# 99 = NON DÉCLARÉ
+#2007-2008
+#  1 = DAILY
+#  2 = OCCASIONAL
+#  3 = ALWAYS OCCASIONAL
+#  4 = FORMER DAILY
+#  5 = FORMER OCCASIONAL
+#  6 = NEVER SMOKED
+# 96 = NOT APPLICABLE
+# 97 = DON'T KNOW
+# 98 = REFUSAL
+# 99 = NOT STATED
+#2013-2014
+#  1 = RÉGULIER
+#  2 = OCCASIONNEL
+#  3 = TOUJOURS OCC.
+#  4 = ANCIEN RÉGULIER
+#  5 = ANCIEN OCC.
+#  6 = N'A JAMAIS FUMÉ
+# 96 = SANS OBJET
+# 97 = NE SAIT PAS
+# 98 = REFUS
+# 99 = NON DÉCLARÉ
+
+#Fumeur régulier (1) Fumeur occasionnel (2 ET 3) Non-Fumeur (4, 5,6) et NA (POUR LE RESTE) 
+HS_2001_COURTE$FUMEUR <- ifelse(HS_2001_COURTE$SMKADSTY == 1, "Fumeur régulier",
+                                    ifelse(HS_2001_COURTE$SMKADSTY %in% c(2, 3), "Fumeur occasionnel",
+                                    ifelse(HS_2001_COURTE$SMKADSTY %in% c(4, 5, 6), "Non-fumeur", NA)))
+HS_2007_2008_COURTE$FUMEUR <- ifelse(HS_2007_2008_COURTE$SMKDSTY == 1, "Fumeur régulier",
+                                    ifelse(HS_2007_2008_COURTE$SMKDSTY %in% c(2, 3), "Fumeur occasionnel",
+                                    ifelse(HS_2007_2008_COURTE$SMKDSTY %in% c(4, 5, 6), "Non-fumeur", NA)))
+HS_2013_2014_COURTE$FUMEUR<- ifelse(HS_2013_2014_COURTE$SMKDSTY == 1, "Fumeur régulier",
+                                    ifelse(HS_2013_2014_COURTE$SMKDSTY %in% c(2, 3), "Fumeur occasionnel",
+                                    ifelse(HS_2013_2014_COURTE$SMKDSTY %in% c(4, 5, 6), "Non-fumeur", NA)))
+
+#NOTE : LES CATÉGORIES ONT ÉTÉ CONÇU N'ONT PAS SELON LA FRÉQUENCE DE CIGARETTE EXEMPLE : https://www.canada.ca/fr/sante-canada/services/tabagisme-et-tabac/effets-tabagisme-fumee-secondaire-sante/risques-tabagisme.html 
+#Non-fumeurs : cette catégorie regroupe les anciens fumeurs et les personnes n'ayant jamais fumé.
+#Fumeur léger : fumeur qui déclare fumer de une à dix cigarettes par jour.
+#Fumeur modéré : fumeur qui déclare fumer de 11 à 19 cigarettes par jour.
+#Gros fumeur : fumeur qui déclare fumer au moins 20 cigarettes par jour.
+#C'EST PLUTÔT UNE AUTODÉCLARATION EXEMPLE UNE PERSONNE SE DÉCLARE ANCIEN FUMEUR RÉGULIER.
+
+
+#NOTE : RÔLE DE LA FUMER SECONDAIRE (DANS UN GROUPE OU À LA MAISON) MAIS ON NE PEUT PAS LA CONSIDÉRER CAR DONNER INDIVIDUELLE PAS DE QUESTIONS OU INFO SUR CES SUJETS 
+#NOTE : RISQUE AUSSI SUR TOUS AUTRES TYPE DE PRODUITS FUMER (DROGUE, AUTRE TYPE DE TABAC, VAPE, ETC...) 
+
+# Correction propre pour 2001
+HS_2001_COURTE$FUMEUR_VF <- ifelse(
+  HS_2001_COURTE$SMKADSTY == 1, "Regular smoker",
+  ifelse(HS_2001_COURTE$SMKADSTY %in% 2:6, "Not regular smoker", NA)
+)
+
+# Correction propre pour 2007-2008
+HS_2007_2008_COURTE$FUMEUR_VF <- ifelse(
+  HS_2007_2008_COURTE$SMKDSTY == 1, "Regular smoker",
+  ifelse(HS_2007_2008_COURTE$SMKDSTY %in% 2:6, "Not regular smoker", NA)
+)
+
+# Correction propre pour 2013-2014
+HS_2013_2014_COURTE$FUMEUR_VF <- ifelse(
+  HS_2013_2014_COURTE$SMKDSTY == 1, "Regular smoker",
+  ifelse(HS_2013_2014_COURTE$SMKDSTY %in% 2:6, "Not regular smoker", NA)
+)
+
+```
+
+VARIABLES INDÉPENDANTES
+```{r }
+###TYPE DE SPORT
+##VARIABLE 1 : SPORT HEBDOMADAIRE PRATIQUÉ LE PLUS SOUVENT (LE PLUS DE FOIS AU COURS DES 3 DERNIÈRE MOIS AVANT RÉPONSE) 
+
+#2001 
+
+#CRITÈRE 1 : LE SPORT LE PLUS PRATIQUER 
+#LISTE LES VARIABLE ET LES NOM DE SPORT 
+vars_nbre_de_fois_2001 <- c("PACA_2A", "PACA_2B", "PACA_2C", "PACA_2D", "PACA_2E", 
+                            "PACA_2F", "PACA_2G", "PACA_2H", "PACA_2I", "PACA_2J", 
+                            "PACA_2K", "PACA_2L", "PACA_2M", "PACA_2N", "PACA_2O", 
+                            "PACA_2P", "PACA_2Q", "PACA_2R", "PACA_2S", "PACA_2T")
+
+sports <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", "Natation", 
+            "Bicyclette", "Danse moderne / Sociale", "Exercices à la maison", 
+            "Hockey sur glace", "Patinage sur glace", "Patin à roues alignées", 
+            "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+            "Quilles", "Baseball ou balle molle", "Tennis", "Poids et haltères", 
+            "Pêche", "Volley-ball", "Basketball")
+
+#ELIMINER LES CATÉGORIE SUPERIEUR OU EGALE À 900 
+HS_2001_COURTE[vars_nbre_de_fois_2001] <- lapply(HS_2001_COURTE[vars_nbre_de_fois_2001], function(x) ifelse(x <= 900, x, NA))
+
+#LE SPORT (LA VARIABLE) LE PLUS PRATIQUER
+HS_2001_COURTE$CODE_SPORT_PLUS_PRATIQUE <- apply(HS_2001_COURTE[vars_nbre_de_fois_2001], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(names(row)[which.max(row)])
+  }
+})
+
+#LE SPORT (LA VARIABLE) LE PLUS PRATIQUER :  COMBIEN DE FOIS AU COURS DES 3 DERNIERS MOIS AVANT DE RÉPONDRE AU QUESTIONNAIRE
+HS_2001_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE <- apply(HS_2001_COURTE[vars_nbre_de_fois_2001], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(max(row, na.rm = TRUE))
+  }
+})
+
+#LE SPORT LE PLUS PRATIQUÉ EN MOT ET NON EN CODE (LE NOM DE LA VARIABLE)
+max_index <- apply(HS_2001_COURTE[vars_nbre_de_fois_2001], 1, function(row) {
+  if (all(is.na(row))) return(NA)
+  else return(which.max(row))
+})
+HS_2001_COURTE$SPORT_PLUS_PRATIQUE <- ifelse(is.na(max_index), NA, sports[max_index])
+
+#CRITÈRE 2 : LE SPORT PRATIQUER DE MANIÈRE HEDOMADAIRE (HYPOTHSE QUE 3 MOIS EST 13 SEMAINE)
+HS_2001_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO <- ifelse(
+  is.na(HS_2001_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE) |
+    HS_2001_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE < 13,
+  NA,
+  HS_2001_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE
+)
+
+
+
+
+
+
+
+# 2007-2008
+
+# CRITÈRE 1 : LE SPORT LE PLUS PRATIQUÉ
+# LISTE LES VARIABLES ET LES NOMS DE SPORT
+vars_nbre_de_fois_2007_2008 <- c("PAC_2A", "PAC_2B", "PAC_2C", "PAC_2D", "PAC_2E", 
+                                 "PAC_2F", "PAC_2G", "PAC_2H", "PAC_2I", "PAC_2J", 
+                                 "PAC_2K", "PAC_2L", "PAC_2M", "PAC_2N", "PAC_2O", 
+                                 "PAC_2P", "PAC_2Q", "PAC_2R", "PAC_2S", "PAC_2T",
+                                 "PAC_2Z")
+
+sports <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", "Natation", 
+            "Bicyclette", "Danse moderne / Sociale", "Exercices à la maison", 
+            "Hockey sur glace", "Patinage sur glace", "Patin à roues alignées", 
+            "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+            "Quilles", "Baseball ou balle molle", "Tennis", "Poids et haltères", 
+            "Pêche", "Volley-ball", "Basketball", "Soccer")
+
+# ÉLIMINER LES CATÉGORIES SUPÉRIEURES OU ÉGALES À 900
+HS_2007_2008_COURTE[vars_nbre_de_fois_2007_2008] <- lapply(HS_2007_2008_COURTE[vars_nbre_de_fois_2007_2008], function(x) ifelse(x <= 900, x, NA))
+
+# LE SPORT (LA VARIABLE) LE PLUS PRATIQUÉ
+HS_2007_2008_COURTE$CODE_SPORT_PLUS_PRATIQUE <- apply(HS_2007_2008_COURTE[vars_nbre_de_fois_2007_2008], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(names(row)[which.max(row)])
+  }
+})
+
+# COMBIEN DE FOIS CE SPORT A ÉTÉ PRATIQUÉ AU COURS DES 3 DERNIERS MOIS
+HS_2007_2008_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE <- apply(HS_2007_2008_COURTE[vars_nbre_de_fois_2007_2008], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(max(row, na.rm = TRUE))
+  }
+})
+
+# LE NOM DU SPORT LE PLUS PRATIQUÉ EN MOTS
+max_index <- apply(HS_2007_2008_COURTE[vars_nbre_de_fois_2007_2008], 1, function(row) {
+  if (all(is.na(row))) return(NA)
+  else return(which.max(row))
+})
+HS_2007_2008_COURTE$SPORT_PLUS_PRATIQUE <- ifelse(is.na(max_index), NA, sports[max_index])
+
+# CRITÈRE 2 : SPORT PRATIQUÉ DE MANIÈRE HEBDOMADAIRE (≥ 13 FOIS SUR 3 MOIS)
+HS_2007_2008_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO <- ifelse(
+  is.na(HS_2007_2008_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE) |
+    HS_2007_2008_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE < 13,
+  NA,
+  HS_2007_2008_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE
+)
+
+
+
+#2013_2014
+# CRITÈRE 1 : LE SPORT LE PLUS PRATIQUÉ
+
+# LISTE DES VARIABLES DE FRÉQUENCE
+vars_nbre_de_fois_2013_2014 <- c("PAC_2A", "PAC_2B", "PAC_2C", "PAC_2D", "PAC_2E", 
+                                 "PAC_2F", "PACG2G", "PAC_2H", "PAC_2I", "PAC_2J", 
+                                 "PAC_2K", "PAC_2L", "PAC_2M", "PAC_2N", "PAC_2O", 
+                                 "PAC_2P", "PAC_2Q", "PAC_2R", "PAC_2S", "PAC_2T", 
+                                 "PAC_2Z")
+
+# NOMS DES SPORTS (incluant "PACG2G" à la 7e position)
+sports <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", "Natation", 
+            "Bicyclette", "Danse moderne / Sociale", "Exercices à la maison", 
+            "Hockey sur glace", "Patinage sur glace", "Patin à roues alignées", 
+            "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+            "Quilles", "Baseball ou balle molle", "Tennis", "Poids et haltères", 
+            "Pêche", "Volley-ball", "Basketball", "Soccer")
+
+# ÉLIMINER LES VALEURS SUPÉRIEURES OU ÉGALES À 900
+HS_2013_2014_COURTE[vars_nbre_de_fois_2013_2014] <- lapply(HS_2013_2014_COURTE[vars_nbre_de_fois_2013_2014], function(x) ifelse(x <= 900, x, NA))
+
+# LE CODE DE LA VARIABLE DU SPORT LE PLUS PRATIQUÉ
+HS_2013_2014_COURTE$CODE_SPORT_PLUS_PRATIQUE <- apply(HS_2013_2014_COURTE[vars_nbre_de_fois_2013_2014], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(names(row)[which.max(row)])
+  }
+})
+
+# COMBIEN DE FOIS CE SPORT A ÉTÉ PRATIQUÉ
+HS_2013_2014_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE <- apply(HS_2013_2014_COURTE[vars_nbre_de_fois_2013_2014], 1, function(row) {
+  if (all(is.na(row))) {
+    return(NA)
+  } else {
+    return(max(row, na.rm = TRUE))
+  }
+})
+
+# LE NOM DU SPORT LE PLUS PRATIQUÉ
+max_index <- apply(HS_2013_2014_COURTE[vars_nbre_de_fois_2013_2014], 1, function(row) {
+  if (all(is.na(row))) return(NA)
+  else return(which.max(row))
+})
+HS_2013_2014_COURTE$SPORT_PLUS_PRATIQUE <- ifelse(is.na(max_index), NA, sports[max_index])
+
+# CRITÈRE 2 : SPORT PRATIQUÉ DE MANIÈRE HEBDOMADAIRE (≥ 13 FOIS)
+HS_2013_2014_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO <- ifelse(
+  is.na(HS_2013_2014_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE) |
+    HS_2013_2014_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE < 13,
+  NA,
+  HS_2013_2014_COURTE$NBR_FOIS_SPORT_PLUS_PRATIQUE
+)
+
+##VARIABLE 2 : TYPE DE SPORT SE DISTINGUE PAR LES SPORT INDIVIDUEL ET LES SPORTS PAR ÉQUIPE. CETTE DISTINCTION VA ÊTRE FAIT EN SE RÉFÉRANT À L'ARTICLE DE UNIVERSITÉ FRESNO : https://ce.fresno.edu/news/team-sports-vs-individual-sports-both-offer-lessons-to-students/
+
+#LISTE DES SPORTS : 
+# Marche/exercice (A) 
+# Jardinage (B)  
+# Natation (C) - F 
+# Bicyclette (D)  
+# Danse moderne/sociale (E)  
+# Exercices à la maison (F)  
+# Hockey sur glace (G)  
+# Patinage sur glace (H)  
+# Patin à roues alignées (I)  
+# Jogging/course (J) - F 
+# Golf (K)  - F
+# Exercices dirigés/aérobie (L)  
+# Ski alpin/planche à neige (M)  
+# Quilles (N)  - F
+# Baseball/balle molle (O) - F 
+# Tennis (P)  - F
+# Poids et haltères (Q)  - F
+# Pêche (R)  
+# Volleyball (S)  
+# Ballon panier (T)  - F
+# Autre activité (#1) (U)  
+# Autre activité (#2) (W)  
+# Autre activité (#3) (X)
+
+#TYPE DE SPORT ; SPORT INDIVIDUEL : chaque joueur n'a qu'eux-mêmes à compter (FRESCO)
+# Natation (C) - F
+# Jogging/course (J) - F 
+# Golf (K)  - F
+# Quilles (N)  - F
+# Tennis (P)  - F
+# Poids et haltères (Q)  - F
+# Marche/exercice (A) 
+# Jardinage (B) 
+# Bicyclette (D) 
+# Exercices à la maison (F) 
+# Patin à roues alignées (I)
+# Exercices dirigés/aérobie (L) 
+# Ski alpin/planche à neige (M)  
+# Pêche (R)  
+
+# ACTIVITÉS DE GROUPE : COOPÉRATION avec les autres, en travaillant ensemble en équipe et en trouvant des moyens de gagner en gérant les forces et les faiblesses des autres joueurs.
+# Ballon panier (T)  - F
+# Baseball/balle molle (O) - F 
+# Hockey sur glace (G)  
+# Volleyball (S)  
+
+#MIXTE (AMBIGUE) PAR EXEMPLE OUI LE TENNIS PEUT SE FAIRE EN DOUBLE MAIS MOINS DOMINANT DE CE SPORT 
+# Danse moderne/sociale (E)  
+# Patinage sur glace (H) 
+
+
+#AUTRE EXERCISE (ENLEVER)
+# Autre activité (#1) (U)  
+# Autre activité (#2) (W)  
+# Autre activité (#3) (X)
+
+#2001
+# Créer un vecteur nommé avec la correspondance entre variables et noms de sport
+names(sports) <- vars_nbre_de_fois_2001
+
+# Catégorisation par type
+sports_individuels <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", 
+                        "Natation", "Bicyclette", "Exercices à la maison", "Patin à roues alignées", 
+                        "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+                        "Quilles", "Tennis", "Poids et haltères", "Pêche")
+
+sports_groupe <- c("Hockey sur glace", "Baseball ou balle molle", 
+                   "Volley-ball", "Basketball")
+
+sports_mixte <- c("Danse moderne / Sociale", "Patinage sur glace")
+
+
+HS_2001_COURTE$TYPE_SPORT <- ifelse(HS_2001_COURTE$SPORT_PLUS_PRATIQUE %in% sports_individuels, "Individual physical activities",
+                             ifelse(HS_2001_COURTE$SPORT_PLUS_PRATIQUE %in% sports_groupe, "Group physical activities",
+                             ifelse(HS_2001_COURTE$SPORT_PLUS_PRATIQUE %in% sports_mixte, "Mixed physical activities", NA)))
+
+
+
+
+
+
+
+#2007_2008
+# Association des noms de sport aux variables
+names(sports) <- vars_nbre_de_fois_2007_2008
+
+# Catégorisation par type de sport
+sports_individuels <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", 
+                        "Natation", "Bicyclette", "Exercices à la maison", "Patin à roues alignées", 
+                        "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+                        "Quilles", "Tennis", "Poids et haltères", "Pêche")
+
+sports_groupe <- c("Hockey sur glace", "Baseball ou balle molle", 
+                   "Volley-ball", "Basketball","Soccer")
+
+sports_mixte <- c("Danse moderne / Sociale", "Patinage sur glace")
+
+
+
+# Détermination du type de sport le plus pratiqué
+HS_2007_2008_COURTE$TYPE_SPORT <- ifelse(HS_2007_2008_COURTE$SPORT_PLUS_PRATIQUE %in% sports_individuels, "Individual physical activities",
+                                  ifelse(HS_2007_2008_COURTE$SPORT_PLUS_PRATIQUE %in% sports_groupe, "Group physical activities",
+                                  ifelse(HS_2007_2008_COURTE$SPORT_PLUS_PRATIQUE %in% sports_mixte, "Mixed physical activities", NA)))
+
+
+
+
+
+
+
+
+#2013_2014
+# Association des noms de sport aux variables
+names(sports) <- vars_nbre_de_fois_2013_2014
+
+# Catégorisation par type de sport (mêmes catégories que 2007–2008)
+sports_individuels <- c("Marche pour l'exercice", "Jardinage / Travaux extérieurs", 
+                        "Natation", "Bicyclette", "Exercices à la maison", "Patin à roues alignées", 
+                        "Jogging ou course", "Golf", "Classe d'exercices", "Ski / Planche à neige", 
+                        "Quilles", "Tennis", "Poids et haltères", "Pêche")
+
+sports_groupe <- c("Hockey sur glace", "Baseball ou balle molle", 
+                   "Volley-ball", "Basketball","Soccer")
+
+sports_mixte <- c("Danse moderne / Sociale", "Patinage sur glace")
+
+
+# Détermination du type de sport le plus pratiqué
+HS_2013_2014_COURTE$TYPE_SPORT <- ifelse(HS_2013_2014_COURTE$SPORT_PLUS_PRATIQUE %in% sports_individuels, "Individual physical activities",
+                                  ifelse(HS_2013_2014_COURTE$SPORT_PLUS_PRATIQUE %in% sports_groupe, "Group physical activities",
+                                  ifelse(HS_2013_2014_COURTE$SPORT_PLUS_PRATIQUE %in% sports_mixte,"Mixed physical activities", NA)))
+
+```
+
+
+
+
+VARIABLES INDÉPENDANTE SECONDAIRE (PROGRESS-PLUS)
+```{r }
+###P : PROVINCE DE RÉSIDENCE DU RÉPONDANT - PROGRESS PLUS
+# 10 = Terre-Neuve-et-Labrador
+# 11 = Île-du-Prince-Édouard
+# 12 = Nouvelle-Écosse
+# 13 = Nouveau-Brunswick
+# 24 = Québec
+# 35 = Ontario
+# 46 = Manitoba
+# 47 = Saskatchewan
+# 48 = Alberta
+# 59 = Colombie-Britannique
+# 60 = Yukon / Territoires du Nord-Ouest / Nunavut
+# 96 = Sans objet
+# 97 = Ne sait pas
+# 98 = Refus
+# 99 = Non déclaré
+
+HS_2001_COURTE$PROVINCE<- ifelse(HS_2001_COURTE$GEOAGPRV == 10, "Terre-Neuve-et-Labrador",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 11, "Île-du-Prince-Édouard",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 12, "Nouvelle-Écosse",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 13, "Nouveau-Brunswick",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 24, "Québec",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 35, "Ontario",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 46, "Manitoba",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 47, "Saskatchewan",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 48, "Alberta",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 59, "Colombie-Britannique",
+                               ifelse(HS_2001_COURTE$GEOAGPRV == 60, "Yukon/T.N.-O./Nunavut", NA)))))))))))
+
+HS_2007_2008_COURTE$PROVINCE <- ifelse(HS_2007_2008_COURTE$GEOGPRV == 10, "Terre-Neuve-et-Labrador",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 11, "Île-du-Prince-Édouard",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 12, "Nouvelle-Écosse",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 13, "Nouveau-Brunswick",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 24, "Québec",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 35, "Ontario",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 46, "Manitoba",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 47, "Saskatchewan",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 48, "Alberta",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 59, "Colombie-Britannique",
+                                   ifelse(HS_2007_2008_COURTE$GEOGPRV == 60, "Yukon/T.N.-O./Nunavut", NA)))))))))))
+
+HS_2013_2014_COURTE$PROVINCE <- ifelse(HS_2013_2014_COURTE$GEOGPRV == 10, "Terre-Neuve-et-Labrador",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 11, "Île-du-Prince-Édouard",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 12, "Nouvelle-Écosse",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 13, "Nouveau-Brunswick",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 24, "Québec",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 35, "Ontario",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 46, "Manitoba",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 47, "Saskatchewan",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 48, "Alberta",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 59, "Colombie-Britannique",
+                                   ifelse(HS_2013_2014_COURTE$GEOGPRV == 60, "Yukon/T.N.-O./Nunavut", NA)))))))))))
+
+
+```
+
+```{r }
+###R : RACE / ORIGINE ETHNIQUE - FORD
+# 1 = Blanc(he)
+# 2 = Minorité visible
+# 6 = Sans objet
+# 7 = Ne sait pas
+# 8 = Refus
+# 9 = Non déclaré
+
+# 1 = Blanc(he), 2 = Minorité visible ET LE RESTE (NA)
+HS_2001_COURTE$RACE <- ifelse(HS_2001_COURTE$SDCAGRAC == 1, "Blanc(he)",
+                                  ifelse(HS_2001_COURTE$SDCAGRAC == 2, "Minorité visible", NA))
+
+HS_2007_2008_COURTE$RACE <- ifelse(HS_2007_2008_COURTE$SDCGCGT == 1, "Blanc(he)",
+                                      ifelse(HS_2007_2008_COURTE$SDCGCGT == 2, "Minorité visible", NA))
+
+HS_2013_2014_COURTE$RACE <- ifelse(HS_2013_2014_COURTE$SDCGCGT == 1, "Blanc(he)",
+                                      ifelse(HS_2013_2014_COURTE$SDCGCGT == 2, "Minorité visible", NA))
+
+
+
+#PAYS DE NAISSANCE - MM
+# 1 = CANADA
+# 2 = AUTRE
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+
+```
+
+```{r }
+###O : OCCUPATION PROFESSION / STATUT EMPLOI  - PROGRESS PLUS 
+# 1 = Avoir Travail / Sem dernier
+# 2 = Avoir travail mais Absent / Sem dernier
+# 3 = Sans emploi / Sem dernier
+# 4 = Incapacité permanente
+# 6 = Sans objet
+# 7 = Ne sait pas
+# 8 = Refus
+# 9 = Non déclaré
+
+# AVOIR UN EMPLOI = 1 (1 ET 2), NE PAS AVOIR UN EMPLOI (0) (3 ET 4) ET LE RESTE (NA) 
+#2001
+HS_2001_COURTE$EMPLOI <- ifelse(HS_2001_COURTE$LBFADWSS %in% c(1, 2), "Avoir un emploi",
+                                  ifelse(HS_2001_COURTE$LBFADWSS %in% c(3, 4), "Sans emploi", NA))
+#2007_2008
+HS_2007_2008_COURTE$EMPLOI <- ifelse(HS_2007_2008_COURTE$LBSDWSS %in% c(1, 2), "Avoir un emploi",
+                                  ifelse(HS_2007_2008_COURTE$LBSDWSS %in% c(3, 4), "Sans emploi", NA))
+#2013_2014
+HS_2013_2014_COURTE$EMPLOI <- ifelse(HS_2013_2014_COURTE$LBSDWSS %in% c(1, 2), "Avoir un emploi",
+                                  ifelse(HS_2013_2014_COURTE$LBSDWSS %in% c(3, 4), "Sans emploi", NA))
+
+
+```
+
+```{r }
+###G : SEX OU GENRE - FORD 
+# 1 = Masculin
+# 2 = Féminin
+# 6 = Sans objet
+# 7 = Ne sait pas
+# 8 = Refus
+# 9 = Non déclaré
+
+# 1 = Masculin, 2 = Féminin ET LE RESTE (NA) 
+#2001
+HS_2001_COURTE$SEXE <- ifelse(HS_2001_COURTE$DHHA_SEX ==1, "Hommes",
+                                  ifelse(HS_2001_COURTE$DHHA_SEX ==2, "Femmes", NA))
+#2007_2008
+HS_2007_2008_COURTE$SEXE <- ifelse(HS_2007_2008_COURTE$DHH_SEX ==1, "Hommes",
+                                  ifelse(HS_2007_2008_COURTE$DHH_SEX ==2, "Femmes", NA))
+#2013_2014
+HS_2013_2014_COURTE$SEXE<- ifelse(HS_2013_2014_COURTE$DHH_SEX ==1,"Hommes",
+                                      ifelse(HS_2013_2014_COURTE$DHH_SEX ==2,"Femmes", NA))
+
+
+```
+
+```{r }
+###R : RELIGION - À AJOUTE
+
+#PAS DE VARIABLES SUR LA RELIGION POUR 2013-2014
+
+```
+
+```{r }
+###E : EDUCATION Exemples : niveau d’études atteint, alphabétisation, accès à l’éducation. - PROGRESS PLUS (MALGRÉ QUE RÉSULTAT À L'ÉCOLE DANS FORD)
+
+#Le plus haut niveau d'étude - répondant (EDUDR04) JE CHOISI CETTE VARIABLE ET NON CELLE DU MENAGE
+# 1 = SECONDAIRES PART
+# 2 = DIP. SEC
+# 3 = POST SEC. PART
+# 4 = DIPL POST-SEC
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+
+# LE PLUS AUNIV EDUC : INFÉRIEUR A SECONDAIRE, SECONDAIRE ET POST SECONDAIRE
+HS_2001_COURTE$EDUCATION <- ifelse(HS_2001_COURTE$EDUADH04 == 1, "Inférieur secondaire",
+                                   ifelse(HS_2001_COURTE$EDUADH04 %in% c(2, 3), "Secondaire",
+                                   ifelse(HS_2001_COURTE$EDUADH04 == 4, "Post-secondaire", NA)))
+
+HS_2007_2008_COURTE$EDUCATION <- ifelse(HS_2007_2008_COURTE$EDUDR04 == 1, "Inférieur secondaire",
+                                       ifelse(HS_2007_2008_COURTE$EDUDR04 %in% c(2, 3), "Secondaire",
+                                       ifelse(HS_2007_2008_COURTE$EDUDR04 == 4, "Post-secondaire", NA)))
+
+HS_2013_2014_COURTE$EDUCATION <- ifelse(HS_2013_2014_COURTE$EDUDR04 == 1, "Inférieur secondaire",
+                                       ifelse(HS_2013_2014_COURTE$EDUDR04 %in% c(2, 3), "Secondaire",
+                                       ifelse(HS_2013_2014_COURTE$EDUDR04 == 4, "Post-secondaire", NA)))
+
+#NOTE : 
+#Le plus haut niveau d'étude - ménage :
+# 1 = < DIPL. SEC.
+# 2 = DIPL. SEC.
+# 3 = ÉTUDES POSTSEC.
+# 4 = DIPL. POST-SEC.
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+```
+
+```{r }
+###S : STATUT SOCIOÉCONOMIQUE : Exemples : revenu personnel ou du ménage, quintiles de revenu, statut socio-économique perçu. - PROGRESS PLUS
+
+#Total personal income from all sources CELA VA ÊTRE LA VARIABLE POUR LE STATUT SOCIO-ÉCONOMIQUE (INCGPER)
+# 1 = NO INCOME
+# 2 = LESS THAN $20,000
+# 3 = $20,000 - $39,999
+# 4 = $40,000 - $59,999
+# 5 = $60,000 - $79,999
+# 6 = $80,000 OR MORE
+# 96 = NOT APPLICABLE
+# 97 = DON'T KNOW
+# 98 = REFUSAL
+# 99 = NOT STATED
+
+HS_2001_COURTE$TOTAL_REVENU_PERSONNEL <- ifelse(HS_2001_COURTE$INCAGPER == 1, "Aucun revenu",
+                                   ifelse(HS_2001_COURTE$INCAGPER == 2, "Moins de 20 000 $",
+                                   ifelse(HS_2001_COURTE$INCAGPER == 3, "20 000 $ - 39 999 $",
+                                   ifelse(HS_2001_COURTE$INCAGPER == 4, "40 000 $ - 59 999 $",
+                                   ifelse(HS_2001_COURTE$INCAGPER == 5, "60 000 $ - 79 999 $",
+                                   ifelse(HS_2001_COURTE$INCAGPER == 6, "80 000 $ ou plus", NA))))))
+
+HS_2007_2008_COURTE$TOTAL_REVENU_PERSONNEL <- ifelse(HS_2007_2008_COURTE$INCGPER == 1, "Aucun revenu",
+                                       ifelse(HS_2007_2008_COURTE$INCGPER == 2, "Moins de 20 000 $",
+                                       ifelse(HS_2007_2008_COURTE$INCGPER == 3, "20 000 $ - 39 999 $",
+                                       ifelse(HS_2007_2008_COURTE$INCGPER == 4, "40 000 $ - 59 999 $",
+                                       ifelse(HS_2007_2008_COURTE$INCGPER == 5, "60 000 $ - 79 999 $",
+                                       ifelse(HS_2007_2008_COURTE$INCGPER == 6, "80 000 $ ou plus", NA))))))
+
+HS_2013_2014_COURTE$TOTAL_REVENU_PERSONNEL <- ifelse(HS_2013_2014_COURTE$INCGPER == 1, "Aucun revenu",
+                                       ifelse(HS_2013_2014_COURTE$INCGPER == 2, "Moins de 20 000 $",
+                                       ifelse(HS_2013_2014_COURTE$INCGPER == 3, "20 000 $ - 39 999 $",
+                                       ifelse(HS_2013_2014_COURTE$INCGPER == 4, "40 000 $ - 59 999 $",
+                                       ifelse(HS_2013_2014_COURTE$INCGPER == 5, "60 000 $ - 79 999 $",
+                                       ifelse(HS_2013_2014_COURTE$INCGPER == 6, "80 000 $ ou plus", NA))))))
+
+
+
+#Total household income from all sources
+
+# 1 = NO OR < $20,000
+# 2 = $20,000 - $39,999
+# 3 = $40,000 - $59,999
+# 4 = $60,000 - $79,999
+# 5 = $80,000 OR MORE
+# 6 = NOT APPLICABLE
+# 7 = DON'T KNOW
+# 8 = REFUSAL
+# 9 = NOT STATED
+
+
+#Total household income - main source
+# 1 = EMPLOYMENT INC.
+# 2 = EI/WORKER'S COMP
+# 3 = SENIOR BENEFITS
+# 4 = OTHER
+# 6 = NOT APPLICABLE
+# 7 = DON'T KNOW
+# 8 = REFUSAL
+# 9 = NOT STATED
+
+#Main source of personal income
+# 1 = EMPLOYMENT INC.
+# 2 = EI/WORKER'S COMP
+# 3 = SENIOR BENEFITS
+# 4 = OTHER
+# 6 = NOT APPLICABLE
+# 7 = DON'T KNOW
+# 8 = REFUSAL
+# 9 = NOT STATED
+
+```
+
+```{r }
+###S : CAPITAL SOCIAL Exemples : réseau de soutien social, participation communautaire, liens familiaux ou amicaux, isolement social. À AJOUTE
+
+#A participé à un groupe d'entraide (HCUA_04A) ATTENTION LES QUESTIONS HCUA (HCUA_04A) SONT RELATIF AUX CONSULTATION SUR SA SANTÉ DE PLUS CETTE VARIABLE N'EXISTE PAS POUR 2007-2008 (EXSITE POUR 2001) DONC J'EXCLU CETTE VARIABLE. JE N'AI PAS TROUVÉ D'AUTRES INFORMATIONS SUR CES SUJETS 
+
+
+```
+
+```{r }
+###PLUS : AGE - FORD
+# 1 = 12 À 14 ANS
+# 2 = 15 À 17 ANS
+# 3 = 18 À 19 ANS
+# 4 = 20 À 24 ANS
+# 5 = 25 À 29 ANS
+# 6 = 30 À 34 ANS
+# 7 = 35 À 39 ANS
+# 8 = 40 À 44 ANS
+# 9 = 45 À 49 ANS
+# 10 = 50 À 54 ANS
+# 11 = 55 À 59 ANS
+# 12 = 60 À 64 ANS
+# 13 = 65 À 69 ANS
+# 14 = 70 À 74 ANS
+# 15 = 75 À 79 ANS
+# 16 = 80 ANS ET PLUS
+
+HS_2001_COURTE$GROUPE_AGE <- ifelse(HS_2001_COURTE$DHHAGAGE == 1, "12-14 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 2, "15-17 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 3, "18-19 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 4, "20-24 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 5, "25-29 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 6, "30-34 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 7, "35-39 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 8, "40-44 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 9, "45-49 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 10, "50-54 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 11, "55-59 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 12, "60-64 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 13, "65-69 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 14, "70-74 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 15, "75-79 ans",
+                             ifelse(HS_2001_COURTE$DHHAGAGE == 16, "80 ans et plus", NA))))))))))))))))
+
+HS_2007_2008_COURTE$GROUPE_AGE <- ifelse(HS_2007_2008_COURTE$DHHGAGE == 1, "12-14 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 2, "15-17 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 3, "18-19 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 4, "20-24 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 5, "25-29 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 6, "30-34 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 7, "35-39 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 8, "40-44 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 9, "45-49 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 10, "50-54 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 11, "55-59 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 12, "60-64 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 13, "65-69 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 14, "70-74 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 15, "75-79 ans",
+                             ifelse(HS_2007_2008_COURTE$DHHGAGE == 16, "80 ans et plus", NA))))))))))))))))
+
+HS_2013_2014_COURTE$GROUPE_AGE <- ifelse(HS_2013_2014_COURTE$DHHGAGE == 1, "12-14 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 2, "15-17 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 3, "18-19 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 4, "20-24 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 5, "25-29 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 6, "30-34 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 7, "35-39 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 8, "40-44 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 9, "45-49 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 10, "50-54 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 11, "55-59 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 12, "60-64 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 13, "65-69 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 14, "70-74 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 15, "75-79 ans",
+                             ifelse(HS_2013_2014_COURTE$DHHGAGE == 16, "80 ans et plus", NA))))))))))))))))
+```
+
+```{r }
+###PLUS : IMMIGRATION - PROGRESS PLUS
+# 1 = OUI
+# 2 = NON
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+
+HS_2001_COURTE$IMMIGRANT <- ifelse(HS_2001_COURTE$SDCAFIMM == 1, "Immigrant",
+                                     ifelse(HS_2001_COURTE$SDCAFIMM == 2, "Non-immigrant", NA))
+
+HS_2007_2008_COURTE$IMMIGRANT <- ifelse(HS_2007_2008_COURTE$SDCFIMM == 1, "Immigrant",
+                                          ifelse(HS_2007_2008_COURTE$SDCFIMM == 2, "Non-immigrant", NA))
+
+HS_2013_2014_COURTE$IMMIGRANT <- ifelse(HS_2013_2014_COURTE$SDCFIMM == 1, "Immigrant",
+                                          ifelse(HS_2013_2014_COURTE$SDCFIMM == 2, "Non-immigrant", NA))
+
+
+```
+
+```{r }
+###PLUS : HANDICAP /INVALIDITÉ - PROGRESS PLUS
+
+#UNE SOUS QUESTION SUR LA RAISON DE AUCUNE AMÉLIORATION DE LA SANTÉ - ÊTRE EN INCAPACITÉ /PROBLÈME DE SANTÉ  
+# 1 = OUI  
+# 2 = NON  
+# 6 = SANS OBJET  
+# 7 = NE SAIT PAS  
+# 8 = REFUS  
+# 9 = NON DÉCLARÉ
+
+#HS_2001_COURTE$HANDICAP<- ifelse(HS_2001_COURTE$CIHA_6G == 1, "Handicap",
+#                                    ifelse(HS_2001_COURTE$CIHA_6G == 2, "Non-handicap", NA))
+#IL Y A DES PROVINCES (EX : QUEBEC) AVEC SEULEMENT DES NON RÉPONSE DONC À ENLEVER)
+
+#HS_2007_2008_COURTE$HANDICAP <- ifelse(HS_2007_2008_COURTE$CIH_6G == 1, "Handicap",
+#                                         ifelse(HS_2007_2008_COURTE$CIH_6G == 2, "Non-handicap", NA))
+#PAR DEFAULT ON VA ENLEVER CETTE VARIABLE POUR L'INSTANT EN RAISON DE LA SITUATION DE 2001
+
+#HS_2013_2014_COURTE$HANDICAP <- ifelse(HS_2013_2014_COURTE$CIH_6G == 1, "Handicap",
+#                                        ifelse(HS_2013_2014_COURTE$CIH_6G == 2, "Non-handicap", NA))
+#PAR DEFAULT ON VA ENLEVER CETTE VARIABLE POUR L'INSTANT EN RAISON DE LA SITUATION DE 2001
+
+```
+
+```{r }
+###P : ORIENTATION SEXUELLE - À AJOUTE
+#AUCUNE VARIABLE SUR CE SUJET 
+```
+
+```{r }
+###P : AUTRE FACTEURS CONTEXTUELS /VULNÉRABILITÉ - PROGRESS PLUS 
+# UNE VARAIBLE POURRAIT ÊTRE L'INSÉCURITÉ ALIMENTAIRE : ATTENTION 2001 INSÉCURITÉ ALIMENTAIRE ALORS QUE LES AUTRES ANNNEES SÉCURITÉ ALIMENTAIRE DONC CODER EN CONCÉQUENCE 
+
+#FINAF1 - De l'insécurité alimentaire - 2001
+# 1 = OUI (la personne vit de l’insécurité alimentaire)
+# 2 = NON
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+HS_2001_COURTE$INSECURITE_ALIMENTAIRE <- ifelse(HS_2001_COURTE$FINAF1 == 1, "Insécurité alimentaire",
+                                        ifelse(HS_2001_COURTE$FINAF1 == 2, "Sécurité alimentaire", NA))
+
+#FSCFTH - Theme module: Food security - 2007-2008
+# 1 = YES (le répondant a participé au module de sécurité alimentaire)
+# 2 = NO
+# 6 = NOT APPLICABLE
+# 7 = DON'T KNOW
+# 8 = REFUSAL
+# 9 = NOT STATED
+
+#HS_2007_2008_COURTE$INSECURITE_ALIMENTAIRE <- ifelse(HS_2007_2008_COURTE$FSCFTH == 2, "Insécurité alimentaire",
+#                                          ifelse(HS_2007_2008_COURTE$FSCFTH == 1, "Sécurité alimentaire", NA))
+
+#NOTE !!!!! : CETTE VARIABLE POUR 2007-2008 NE SERA PAS TENU EN COMPTE DANS CE TRAVAIL. ÉTRANGEMENT TOUS LES INDIVIDUS APPARTIENNENT SEULEMENT À UNE CATÉGORIE SOIT AVOIR RÉPONDU YES À ÊTRE EN SÉCURITÉ ALIMENTAIRE
+
+#DOFSC - Module: Sécurité alimentaire - 2013-2014
+# 1 = OUI (le répondant a participé au module sécurité alimentaire)
+# 2 = NON
+# 6 = SANS OBJET
+# 7 = NE SAIT PAS
+# 8 = REFUS
+# 9 = NON DÉCLARÉ
+HS_2013_2014_COURTE$INSECURITE_ALIMENTAIRE <- ifelse(HS_2013_2014_COURTE$DOFSC == 2, "Insécurité alimentaire",
+                                             ifelse(HS_2013_2014_COURTE$DOFSC == 1, "Sécurité alimentaire", NA))
+
+
+```
+
+AUTRES
+```{r}
+###ALCOOL 
+
+#LES LIMITES DE CONSOMMATION D'ALCOOL SUGGERER PEUVENT DIFFÉRER SELON L'ORGANISME ET DANS LE TEMPS. PAR EXEMPLE, ELLES SONT PLUS STRICTE POUR LE CCDUS (2023) PAR RAPPORT À CELLE UTILISÉ PAR INSPQ (2016) DANS SON RAPPPORT "PORTRAIT DE LA CONSOMMATION D'ALCOOL 2000 À 2015" QUI EST EN FAIT LES MÊMES LIMITES PRÉSENTÉ PAR SANTÉ CANADA DANS SON SITE À JOUR (2025)  
+
+##RECOMMANDATION MOINS STRICTE : INSPQ / SANTÉ CANADA
+
+#HOMME : MAXIMUM 15 VERRES PAR SEMAINE (3 VERRES PAR JOURS), FEMMES : MAXIMUM 15 VERRES PAR SEMAINE (3 VERRES PAR JOURS), ÉVITER CONSOMMATION EN ÉTANT ENCEINTE ET JEUNE (AGE NON DÉFINI - IL Y AUSSI L'ÂGE LEGAL DE L'ALCOOL QUI EXISTE ET DIFF ENTRE PROVINCE : C'est donc dire qu'à l'heure actuelle au pays, l'AMLB est fixé à 18 ans en Alberta, au Manitoba et au Québec, et à 19 ans dans les autres provinces et territoires.) : MAXIMUM 2 VERRES PAR SEMAINE 
+
+##RECOMMANDATION STRICTE : CCDUS 
+
+#CONTINUUM DE RISQUE QUI EST LE MÊME  PEUT IMPORTE LE GENRE : 
+
+#RISQUE FAIBLE : 1 A 2 VERRES PAR SEMAINE
+#RISQUE MODERE : MAXIMUM 3 A 6 VERRES PAR SEMAINE
+#RISQUE DE PLUS EN PLUS ELEVE : 7 VERRES PAR SEMAINE OU PLUS 
+#RISQUE NULLE : 0 VERRE PAR SEMAINE (CE QUI EST RECOMMENDÉ AU MIEUX)
+#DANGER POUR FEMME ENCEINTE
+
+# VARIABLE INITIAL CHOISI : FREQUENCE ALCOOL AU COURS DES 3 DERNIERS MOIS 
+#  1  = < 1 FOIS/MOIS           
+#  2  = 1 FOIS/MOIS             
+#  3  = 2-3 FOIS/MOIS          
+#  4  = 1 FOIS/SEMAINE          
+#  5  = 2-3 FOIS/SEMAINE      
+#  6  = 4-6 FOIS/SEMAINE       
+#  7  = CHAQUE JOUR             
+# 96  = SANS OBJET              
+# 97  = NE SAIT PAS             
+# 98  = REFUS                   
+# 99  = NON DÉCLARÉ  
+#NOTE !!!!! : CETTE VARIABLE N'EST PAS SUR LE NOMBRE DE VERRE CONSOMMÉ MAIS LE NOMBRE DE FOIS AYANT PRIS DE L'ALCOOL. CETTE NUANCE EST IMPORTANTE, CAR UNE PERSONNE POURRAIT PRENDRE DE L'ALCOOL UNE FOIS PAR JOUR MAIS UN SEUL VERRE, ALORS QUE D'AUTRE POURRAIT EN PRENDRE UNE FOIS PAR MOIS MAIS DE MANIÈRE ABUSIVE. 
+
+#VARIABLE FINALE CHOISI : L'ALTERNATIVE BIEN QUE PAS IDÉAL EST D'UTILISER LA VARIABLE NOMBRE DE VERRE CONSOMMER AU COURS DE LA DERNIÈRE SEMAINE. ELLE N'EST IDEAL, CAR UNE PERSONNE POURRAIT AVOIR CONSOMMER DAVANTAGE UNE SEMAINE PRÉCISE POUR DES RAISONS PERSONNELLES (FETE, ETC) OU MOINS (MOIS D'ABSTINANCE), MAIS VU QUE L'UNITÉ DE MESURE DE CETTE VARIABLE EST EN NOMBRE DE VERRE C'EST LA SEULE QUI PERMET DE CRÉER LES VARIABLES SUIVANTES EN SE RÉFÉRANT AUX CRIÈRES 
+
+#
+###PLUS : AGE - FORD
+# 1 = 12 À 14 ANS
+# 2 = 15 À 17 ANS
+# 3 = 18 À 19 ANS
+# 4 = 20 À 24 ANS
+# 5 = 25 À 29 ANS
+# 6 = 30 À 34 ANS
+# 7 = 35 À 39 ANS
+# 8 = 40 À 44 ANS
+# 9 = 45 À 49 ANS
+# 10 = 50 À 54 ANS
+# 11 = 55 À 59 ANS
+# 12 = 60 À 64 ANS
+# 13 = 65 À 69 ANS
+# 14 = 70 À 74 ANS
+# 15 = 75 À 79 ANS
+# 16 = 80 ANS ET PLUS
+
+#RECODAGE : 
+#ALC_INSPQ_SC
+creer_ALC_INSPQ_SC <- function(data, var_verres, var_age, var_sexe) {
+    # S'assurer que les colonnes sont bien au format numérique
+  data[[var_verres]] <- as.numeric(data[[var_verres]])
+  data[[var_age]] <- as.numeric(data[[var_age]])
+  data[[var_sexe]] <- as.numeric(data[[var_sexe]])
+  
+ # Recodage des valeurs spéciales en NA directement sur les colonnes
+  data[[var_verres]][data[[var_verres]] %in% c(996, 997, 998, 999)] <- NA
+  data[[var_sexe]][data[[var_sexe]] %in% c(6, 7, 8, 9)] <- NA
+  
+ data$ALC_INSPQ_SC <- dplyr::case_when(
+    # Jeunes (moins de 18 ans, ici catégorie 1 et 2)
+    data[[var_age]] %in% c(1, 2) & data[[var_verres]] <= 2 ~ "Respect alcool recommandé (INSPQ et Santé Canada)",
+    data[[var_age]] %in% c(1, 2) & data[[var_verres]] > 2 ~ "Non-respect alcool recommandé (INSPQ et Santé Canada)",
+    #NOTE : LES JEUNES ONT ÉTÉ DEFINI COMME MOINS DE 18 ANS. DANS UN MONDE IDEAL, IL AURAIT ÉTÉ BIEN DE TENIR EN COMPTE LA DIFFÉRENCE DE L'ÂGE LEGAL ALCOOL PAR PROVINCE, MAIS C'EST IMPOSSIBLE ÉTANT DONNÉ QUE LES ANNÉES CONCERNÉES (18-19) SONT DANS LA MÊME CATÉGORIE SOIT LE GROUPE D'ÂGE (18-19 ANS). 
+    
+    # Adultes hommes (catégories 3 et plus)
+    data[[var_age]] >= 3 & data[[var_sexe]] == 1 & data[[var_verres]] <= 15 ~ "Respect alcool recommandé (INSPQ et Santé Canada)",
+    data[[var_age]] >= 3 & data[[var_sexe]] == 1 & data[[var_verres]] > 15 ~ "Non-respect alcool recommandé (INSPQ et Santé Canada)",
+
+    # Adultes femmes (catégories 3 et plus)
+    data[[var_age]] >= 3 & data[[var_sexe]] == 2 & data[[var_verres]] <= 10 ~ "Respect alcool recommandé (INSPQ et Santé Canada)",
+    data[[var_age]] >= 3 & data[[var_sexe]] == 2 & data[[var_verres]] > 10 ~ "Non-respect alcool recommandé (INSPQ et Santé Canada)",
+
+    TRUE ~ NA_character_    # Important : NA doit être du bon type
+  )
+
+  return(data)
+}
+
+HS_2001_COURTE <- creer_ALC_INSPQ_SC(HS_2001_COURTE,"ALCADWKY","DHHAGAGE","DHHA_SEX")
+HS_2007_2008_COURTE <- creer_ALC_INSPQ_SC(HS_2007_2008_COURTE,"ALWDWKY","DHHGAGE","DHH_SEX")
+HS_2013_2014_COURTE <- creer_ALC_INSPQ_SC(HS_2013_2014_COURTE,"ALWDWKY","DHHGAGE","DHH_SEX")
+
+#RESPECT_ALC_INSPQ_SC = 1 ET NON_RESPECTALC_INSPQ_SC = ET LE RESTE = NA 
+
+#ALC_CCDUS
+creer_ALC_CCDUS <- function(data, var_verres) {
+  data$ALC_CCDUS <- dplyr::case_when(
+    data[[var_verres]] %in% c(996, 997, 998, 999) ~ NA_character_,
+    data[[var_verres]] == 0 ~ "Risque alcool nul : Aucun verre par semaine",
+    data[[var_verres]] >= 1 & data[[var_verres]] <= 2 ~ "Risque faible : 1 à 2 verres par semaine",
+    data[[var_verres]] >= 3 & data[[var_verres]] <= 6 ~ "Risque modéré : Maximum 3 à 6 verres par semaine",
+    data[[var_verres]] >= 7 ~ "Risque élevé : 7 verres ou plus par semaine",
+    TRUE ~ NA_character_
+  )
+  return(data)
+}
+
+HS_2001_COURTE <- creer_ALC_CCDUS(HS_2001_COURTE, "ALCADWKY")
+HS_2007_2008_COURTE <- creer_ALC_CCDUS(HS_2007_2008_COURTE, "ALWDWKY")
+HS_2013_2014_COURTE <- creer_ALC_CCDUS(HS_2013_2014_COURTE, "ALWDWKY")
+
+#RISQUE NULLE : 0 VERRE PAR SEMAINE (CE QUI EST RECOMMANDÉ AU MIEUX),  RISQUE FAIBLE : 1 À 2 VERRES PAR SEMAINE =1 ET 2, RISQUE MODÉRÉ : MAXIMUM 3 À 6 VERRES PAR SEMAINE", RISQUE DE PLUS EN PLUS ÉLEVÉ : 7 VERRES PAR SEMAINE OU PLUS", NA 
+
+```

@@ -1,0 +1,335 @@
+---
+title: "Étape du projet"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#TITRE : Impact of the Type of Sports Practice on Health Risk Behaviors
+```
+
+
+```{r cars}
+#20250322
+
+#VERIFIER PK DEUX ANS POUR 2017-2018 ET COMMENT CELA A ÉTÉ COLLECTÉ À CET EFFET ET COMMENT CELA SE COMPARE AU AUTRES PAR EXEMPLE 2001, 2007-2008 ETC... 
+#MM : FAIT 
+#2001 : L'ESCC fonctionne selon un cycle de collecte de deux ans. La première année du cycle d'enquête (cycle .1) consiste en une enquête de grande envergure sur la santé de la population générale, conçue pour fournir des estimations fiables au niveau des régions sociosanitaires. (Note : La deuxième année du cycle d'enquête (cycle .2) est une enquête de plus petite envergure, visant à fournir des résultats provinciaux sur des sujets de santé spécifiques.) Ce fichier de microdonnées contient les données recueillies lors de la première année de collecte de l’ESCC (cycle 1.1). 
+#!!!!L’information a été recueillie entre septembre 2000 et novembre 2001 pour 136 régions sociosanitaires, couvrant l’ensemble des provinces et territoires. 
+#L’ESCC (cycle 1.1) recueille les réponses des personnes âgées de 12 ans et plus vivant dans des logements privés occupés. Sont exclus du champ de l’enquête les personnes vivant dans des réserves indiennes et sur les terres de la Couronne, les résidents en institution, les membres à temps plein des Forces armées canadiennes et les résidents de certaines régions éloignées.
+
+#2007-2008 : Depuis 2007, la composante régionale du programme de l’ESCC est collectée de manière continue. Afin d'éviter toute confusion avec les enquêtes thématiques sur la santé, les désignations « .1 » et « .2 » ont été abandonnées.  Désormais, les cycles x.1 de l’ESCC sont appelés « la composante annuelle » de l’ESCC. Le titre complet est « Enquête sur la santé dans les collectivités canadiennes – Composante annuelle, 2008 », et le titre abrégé est simplement « ESCC – 2008 ». 
+#!!!!Le fichier de données sur deux ans comprend toutes les questions ayant été posées au cours de cette période. 
+#Toutefois, les thèmes et contenus optionnels propres à une seule année ne sont pas inclus dans le fichier de données sur deux ans.
+
+#2017-2018
+#Le fichier de données sur deux ans comprend tous les répondants et toutes les questions présentes dans l’enquête sur la période de référence de deux ans. Sauf indication contraire, il inclut les questions du contenu de base annuel et du contenu thématique sur deux ans, ainsi que le contenu optionnel sélectionné sur la période de deux ans. Le contenu thématique et optionnel sélectionné uniquement pour une seule année n’est pas disponible dans le fichier de données sur deux ans.
+
+
+#PROGRAMME POUR ROULER LE PROGRAMME DATA DANS VARIABLE SELECTION  
+#PROGRAMME POUR SELECTIONNÉ LES VARIABLES EN FONCTION DU MODELE ÉTABLI DANS LE PPT ET DESCRIPTION DES VARAIBLE DÉTAILLE. PAR EXEMPLE JOUÉ AU HOCKEY AU COURS DES 12 DERNIERS MOIS VS 3 DERNIERS MOIS = DIFFÉRENT 
+#MM : FAIT 
+
+
+
+```
+
+
+```{r cars}
+#20250325
+
+
+# PROGRAMME DANS VARIABLES SELECTIONNES POUR EXPORTER LES DONNEES PRIMAIRES VERS DATA/
+#MM :
+
+# PROGRAMME IMPORTER LES DONNÉES COURTES ET TABLEAU DE FRÉQUENCE POUR CHACUNE DES VARIABLES 
+#MM : 
+
+#RECODAGE DES VARIABLES EN FONCTION DE LA LITTÉRATURE EXISTANTE : EXEMPLE LE NOMBRE DE VERRE RECOMMANDÉ AU CANADA SELON LA PÉRIODE, OU LA QUANTITÉ DE CIGARETTE POUR ÊTRE CONSIDÉRÉ COMME FUMEUR (SOURCE POUR LE CANADA), COMMENT ÊTRE CONSIDÉRÉ COMME UN ATHLÈTE DANS UN SPORT PRÉCIS, ETC...
+
+
+
+
+
+
+
+```
+
+
+```{r cars}
+#20250326
+
+
+#VARIABLES POUR LES TYPES DE SPORTS ET LES TABLEAUX DE FRÉQUENCES 
+#MM : FAIT 
+#Combien de fois avez-vous %activité identifié% au cours des 3 derniers mois? (MIN : 1) ( MAX : 99 pour chacun sauf les suivants : Marche : MAX = 270 Bicyclette : MAX = 200 Autre : MAX = 200) NSP, R (Passez à l’activité suivante)
+
+#À peu près combien de temps en avez-vous fait à chaque fois? 1- De 1 à 15 minutes, 2- De 16 à 30 minutes, 3- De 31 à 60 minutes ET 4- Plus d’une heure
+
+
+
+#TABLEAU PROGRESS PLUS OU INTERET D'AUTRE VAR PROGRESS PLUS. 
+#AJOUTER D'AUTRES VARIABLES QUI FONT PARTIE DE PROGRESS PLUS NON PRÉSENT DANS LE MODÈLE (SI L'INFO EST DISPO DANS LES DONNÉES HS)
+#MM : 
+
+#PICO
+#MM : 
+
+
+#REVUE DE LA LITTÉRATURE SUR LE SUJET 
+#MM : 
+
+
+
+
+```
+
+```{r cars}
+#202500403
+
+#UNE VARIABLE QUI IDENTIFIER LES PERSONNES QUI PRATIQUE SPORT DE MANIÈRE HEBDOMADAIRE 
+#1 FOIS PAR SEMAINE : COMBIEN IL Y A DE SEMAINE DANS 3 MOIS (LA RÉFÉRENCE POUR LES QUESTIONS SUR LA PRATIQUE D'UN SPORT) = ENVIRON 13 SEMAINES.
+#DONC CRÉER UNE VARIABLE PAR SPORT QUI IDENTIFIER LES PERSONNES PRATIQUANT HEBDO (DONC 13 ET PLUS )
+#MM : FAIT 
+#NOTE !!! : ÉVOQUER L'HYPOTHÈSE DE RÉPARTIION UNIFORME DE LA PRATIQUE DE MANIÈRE HEBDOMADAIRE AU COURS DES 3 DERNIERS MOIS AVANT DE RÉPONDRE À L'ENQUÊTE !!!!!
+
+#UNE VARIABLE QUI ADDITIONNE LES 1 POUR ÉVALUER QUI PRATIQUE PLUSIEURS SPORTS
+#MM : FAIT
+#!!!!!BCP TROP DE PERSONNES PRATIQUES PLUSIEURS ACTIVITÉS HEBDO, DONC ACTIVITÉ HEBDOMADAIRE PRINCIPALE (EN FONCTION DU NOMBRE DE TEMPS) EXEMPLE LE PAC_2.. AVEC LA VALEUR LA PLUS ÉLEVÉ EST L'ACTIVITÉ PRINCIPALE
+#MM : FINALEMENT JE VAIS ME RÉFÉRER À LA STRUCTURE MÉTHODOLOGIQUE DE L'ARTICLE DE FORD 
+
+#VOIR COMMENT FAIT UNE VARIABLE REGROUPANT LES SPORTS INDIV ET LES SPORTS DE GROUPE
+
+#VARIABLE 1 : SPORT HEBDOMADAIRE PRATIQUÉ LE PLUS SOUVENT (LE PLUS DE FOIS AU COURS DES 3 DERNIÈRE MOIS AVANT RÉPONSE) 
+
+#CRITÈRE 1 : LE SPORT LE PLUS PRATIQUER 
+
+#CRITÈRE 2 : LE SPORT PRATIQUER DE MANIÈRE HEDOMADAIRE
+
+#VARIABLE LE TYPE DU SPORT LE PLUS PRATIQUER DE MANIÈRE HEBDO 
+
+#TYPE DE SPORT SE DISTINGUE PAR LES SPORT INDIVIDUEL ET LES SPORTS PAR ÉQUIPE. CETTE DISTINCTION VA ÊTRE FAIT EN SE RÉFÉRANT À L'ARTICLE DE UNIVERSITÉ FRESNO : https://ce.fresno.edu/news/team-sports-vs-individual-sports-both-offer-lessons-to-students/
+
+#LISTE DES SPORTS : 
+# Marche/exercice (A) 
+# Jardinage (B)  
+# Natation (C) - F 
+# Bicyclette (D)  
+# Danse moderne/sociale (E)  
+# Exercices à la maison (F)  
+# Hockey sur glace (G)  
+# Patinage sur glace (H)  
+# Patin à roues alignées (I)  
+# Jogging/course (J) - F 
+# Golf (K)  - F
+# Exercices dirigés/aérobie (L)  
+# Ski alpin/planche à neige (M)  
+# Quilles (N)  - F
+# Baseball/balle molle (O) - F 
+# Tennis (P)  - F
+# Poids et haltères (Q)  - F
+# Pêche (R)  
+# Volleyball (S)  
+# Ballon panier (T)  - F
+# Autre activité (#1) (U)  
+# Autre activité (#2) (W)  
+# Autre activité (#3) (X)
+
+#TYPE DE SPORT ; SPORT INDIVIDUEL : chaque joueur n'a qu'eux-mêmes à compter (FRESCO)
+# Natation (C) - F
+# Jogging/course (J) - F 
+# Golf (K)  - F
+# Quilles (N)  - F
+# Tennis (P)  - F
+# Poids et haltères (Q)  - F
+# Marche/exercice (A) 
+# Jardinage (B) 
+# Bicyclette (D) 
+# Exercices à la maison (F) 
+# Patin à roues alignées (I)
+# Exercices dirigés/aérobie (L) 
+# Ski alpin/planche à neige (M)  
+# Pêche (R)  
+
+# ACTIVITÉS DE GROUPE : COOPÉRATION avec les autres, en travaillant ensemble en équipe et en trouvant des moyens de gagner en gérant les forces et les faiblesses des autres joueurs.
+# Ballon panier (T)  - F
+# Baseball/balle molle (O) - F 
+# Hockey sur glace (G)  
+# Volleyball (S)  
+
+#MIXTE (AMBIGUE) PAR EXEMPLE OUI LE TENNIS PEUT SE FAIRE EN DOUBLE MAIS MOINS DOMINANT DE CE SPORT 
+# Danse moderne/sociale (E)  
+# Patinage sur glace (H) 
+
+
+#AUTRE EXERCISE 
+# Autre activité (#1) (U)  
+# Autre activité (#2) (W)  
+# Autre activité (#3) (X)
+
+
+# ACTIVITÉS MIXTE  : MM = A FAIRE 
+
+
+#MM : EN FAIT CE QUE JE VAIS FAIRE C'EST D'ANALYSER PAR SPORT COMME L'ARTICLE DE FORD, MAIS DANS LA PRÉSENTATION DES RÉSULTATS REGROUPER LA VISUALISATION DES RÉSULTATS SELON LE TYPE DE SPORT INDIVIDUELLE VS PAS INDIVIDUELLES 
+#NOTE !!!!! : INDIQUER LE COTE FLOU DE CATÉGORISER UN SPORT INDIVIDUELLE OU EQUIPE. TENNIS EN MATCH INDIVIDUEL, MAIS EN MÊME TANT SA CE JOUE À DEUX, PRATIQUE IL FAUT HABITUELLEMEMT DEUX PERSONNES, IL Y COMMUNAUTÉ AUSSI (TOURNOI) OU BICYCLETTE
+#DANSE SOCIAL OUI OU COURS DE DANSE, MAIS PEUT DANSER SOLO ET PRATIQUE SEULE À CERTAINS MOMENT 
+#NOTE !!!! : LA CATÉGORISATION DU TYPE DE SPORT DE CHACUN DES SPORTS A ÉTÉ RÉALISÉ EN FONCTION DE LA LITTÉRATURE. EXEMPLE RUGBY, FOOTBALL, SOCCER, CRICKET (EQUIPE) (RAULT DESCHAMPS) 
+
+#VOIR LES ARTICLE QUI SUPPORTE CETTE CITATION DANS RAULT DESCHAMPS : " DE NOMBREUX CHERCHEURS ONT ÉTUDIÉ LES DIFFÉRENCES DE CONSOMMATION SELON LES SPORTS. LA PLUPART S’ACCORDENT SUR LE FAIT QUE LES PARTICIPANTS EN SPORTS COLLECTIFS CONSOMMENT PLUS QUE CEUX EN SPORTS INDIVIDUELS.⁹, ²⁹–³¹ CE CONSTAT EST DÛ AU FAIT QUE LA CONSOMMATION D’ALCOOL EST CENTRÉE SUR LA SOCIALISATION DE L’ÉQUIPE ET QU’ELLE SE DÉROULE SOUVENT DANS UN BAR FAVORI OU UN CLUBHOUSE.²⁹, ³² "
+
+#MM : 
+
+
+
+
+
+#TROUVER DANS LA LITT LA LIMITE PERMETTRE LA SOCIALISATION DANS UN GROUPE (AU MIEUX CHEZ LES ATHLETES) 
+
+#HEDOMADAIRE POUR L'INSTANT
+
+
+#MM : 
+
+
+# VARIABLE AVEC CATÉGORIE : 1) SEULEMENT UN SPORT DE GROUPE, 2) SEULEMENT UN SPORT D'ÉQUIPE ET 3)  PRATIQUE MIXTE NOTE : SI POSSIBLE REGARDER CHAQUE SPORT SEPAREMENT 
+
+#HEDOMADAIRE POUR L'INSTANT
+
+
+#MM : 
+
+
+#COURSE OUI MAIS QUELLE TYPE DE COURSE : POURRAIT ÊTRE COURSE À RELAI  Patinage sur glace OUI MAIS EN SIMPLE OU EN COUPLE ? DANSE EN SIMPLE OU EN COUPLE  
+
+#MM : 
+
+
+
+```
+
+```{r cars}
+#20250404
+
+#FAIRE LA REGRESSION LOGISTIQUE AVEC TOUS LES VARIABLES INITIALEMENT
+#MM
+
+#VARIABLE CONSOMMATION DE CIGARETTE : COMBIEN POUR ÊTRE CONSIDÉRÉ COMME FUMEUR AU CANADA. VOIR LITT 
+#MM FAIT 
+#NOTE : RÔLE DE LA FUMER SECONDAIRE (DANS UN GROUPE OU À LA MAISON) MAIS ON NE PEUT PAS LA CONSIDÉRER CAR DONNER INDIVIDUELLE PAS DE QUESTIONS OU INFO SUR CES SUJETS : https://www.canada.ca/fr/sante-canada/services/tabagisme-et-tabac/effets-tabagisme-fumee-secondaire-sante/risques-tabagisme.html 
+#NOTE : Risques des autres sortes de tabac 
+
+
+#https://www.canada.ca/fr/sante-canada/services/preoccupations-liees-sante/tabagisme/recherche/statistique-usage-tabac/terminologie.html
+
+#Enquête de surveillance de l'usage du tabac au Canada : Terminologie 
+
+#Les catégories d'usage du tabac ont été définies de façon à correspondre aux définitions utilisées dans d'autres enquêtes nationales de Santé Canada visant à recueillir des données sur le tabagisme.
+
+#Prévalence du tabagisme : le nombre de fumeurs d'un groupe donné, divisé par la population totale de ce groupe, exprimé sous forme de pourcentage. Peut aussi être désignée comme « taux de tabagisme ».
+
+#Consommation de cigarettes : le nombre de cigarettes fumées déclaré par les fumeurs quotidiens ou occasionnels. Dans les feuillets de renseignements et les tableaux supplémentaires de l'ESUTC, la consommation de cigarettes est habituellement celle de fumeurs quotidiens.
+
+#Fumeur actuel : englobe les fumeurs quotidiens et les fumeurs occasionnels. La catégorie a été déterminée à partir de la réponse à la question « Actuellement, fumez-vous des cigarettes tous les jours, à l'occasion ou jamais? ».
+
+#Fumeur quotidien : englobe les fumeurs qui ont répondu « tous les jours » à la question « Actuellement, fumez-vous des cigarettes tous les jours, à l'occasion ou jamais? ».
+
+#Fumeur occasionnel : englobe les fumeurs qui ont répondu « à l'occasion » à la question « Actuellement, fumez-vous des cigarettes tous les jours, à l'occasion ou jamais? ».
+
+#Ancien fumeur : personne qui ne fumait pas au moment de l'entrevue mais qui a répondu « OUI » à la question « Avez-vous fumé au moins 100 cigarettes au cours de votre vie? ».
+
+#Ancien fumeur récent : personne qui a cessé de fumer moins d'un an avant l'enquête. La catégorie a été déterminée à partir de la réponse à la question « Quand avez-vous cessé de fumer? Est-ce il y a moins d'un an, il y a de un à deux ans, il y a de trois à cinq ans ou il y a plus de cinq ans? ».
+
+#Ancien fumeur de longue date : personne qui a cessé de fumer il y a plus d'un an et qui n'a pas recommencé à fumer durant cette période. La catégorie a été déterminée à partir de la réponse à la question « Quand avez-vous cessé de fumer? Est-ce il y a moins d'un an, il y a de un à deux ans, il y a de trois à cinq ans ou il y a plus de cinq ans? ».
+
+#Personne ayant déjà fumé : cette catégorie regroupe les anciens fumeurs et les fumeurs actuels.
+
+#Taux d'abandon : le ratio résultant du nombre d'anciens fumeurs dans un groupe donné divisé par le nombre de personnes ayant déjà fumé dans ce groupe.
+
+#Personne n'ayant jamais fumé : personne qui ne fumait pas au moment de l'entrevue et qui a répondu « NON » à la question « Avez-vous fumé au moins 100 cigarettes au cours de votre vie? ».
+
+#Non-fumeurs : cette catégorie regroupe les anciens fumeurs et les personnes n'ayant jamais fumé.
+
+#Fumeur léger : fumeur qui déclare fumer de une à dix cigarettes par jour.
+
+#Fumeur modéré : fumeur qui déclare fumer de 11 à 19 cigarettes par jour.
+
+#Gros fumeur : fumeur qui déclare fumer au moins 20 cigarettes par jour.
+
+
+
+
+
+
+#VARIABLE CONSOMMATION D ALCCOL : COMBIEN POUR ÊTRE CONSIDÉRÉ COMME FUMEUR AU CANADA. VOIR LITT 
+#MM : FAIT. LES LIMITES DE CONSOMMATION D'ALCOOL PEUVENT DIFFÉRER SELON L'ORGANISME. ELLES SONT PLUS STRICTE POUR LE CCDUS (2023) PAR RAPPORT À CELLE DE SANTÉ CANADA À JOUR (2025). 
+
+#https://www.lapresse.ca/actualites/sante/2023-01-17/consommation-d-alcool/il-n-y-a-pas-de-seuil-de-consommation-qui-soit-securitaire.php
+
+#Le CCDUS propose donc une petite révolution dans la façon d’aborder la consommation d’alcool. Fini la recommandation de 2 verres standards par jour jusqu’à concurrence de 10 par semaine pour les femmes et de 3 verres standards par jour pour les hommes jusqu’à 15 par semaine pour les hommes. Il propose plutôt un « continuum de risque » en fonction de la quantité d’alcool consommée par semaine pour que les gens puissent faire des choix éclairés.
+
+#https://www.canada.ca/fr/sante-canada/services/dependance-aux-drogues/alcool/directives-consommation-alcool-faible-risque-canada.html
+
+#Directives concernant les limites de consommation
+
+#Femmes :
+
+#    Limiter la consommation d'alcool à un maximum de :
+#        2 verres standard par jour
+#       10 verres standard par semaine
+#        3 verres standard pour les occasions spéciales
+#    Éviter de consommer de l'alcool certains jours
+
+#Hommes :
+
+#    Limiter la consommation d'alcool à un maximum de :
+#        3 verres standard par jour
+#        15 verres standard par semaine
+#        4 verres standard pour les occasions spéciales
+#    Éviter de consommer de l'alcool certains jours
+
+#Femmes enceintes :
+
+#    Éviter de consommer de l'alcool
+
+#Jeunes, avec autorisation parentale :
+
+#    Limiter la consommation d'alcool à :
+#        Pas plus de deux fois par semaine
+#        Pas plus de 1 ou 2 verres standard chaque fois
+
+
+#https://www.ccsa.ca/fr/boire-plus-de-6-verres-par-semaine-pose-des-risques-pour-la-sante-selon-les-nouveaux-reperes
+    #Risque faible : 1 ou 2 verres standards par semaine
+    #Risque modéré : de 3 à 6 verres standards par semaine
+    #Risque de plus en plus élevé : 7 verres standards ou plus
+    #Où que vous soyez sur le continuum, pour votre santé,boire moins, c’est mieux.
+    #Les jours où vous prenez de l’alcool, limitez votre consommation à 2 verres standards.
+    #Lorsqu’on est enceinte ou qu’on tente de le devenir, il n’y a aucune limite de consommation d’alcool sans danger.
+
+
+
+
+```
+
+```{r cars}
+#20250404
+
+#PRESENTATION PPT DOIT ÊTRE CONFIGURÉ POUR ÊTRE TRADUITE EN FRANCAIS  (CAR PRÉSENTATION EN ANGLAIS)
+#MM : 
+
+#20250413
+#CRÉER DEUX VARIABLES POUR LA CONSOMATION D'ALCOOL SELON LA CONSOMATION D'ALCOOL : 1) SELON SANTÉ CANADA ET 2) SELON CCDUS
+#MM:
+
+#CONSIDÉRER PAS SLM LA CIGARETTE MAIS AUTRE SORTE : DERIVÉ DE LA CIGARETTE ET DROGUE... SI C'EST POSSIBLE 
+#NOTE : VOIR L'ARTICLE DE FORD LES TROIS VARIABLES, 
+#VOIR DES PREUVES EXISTANTES PERMETTRANT DE DIRE QUE LES QUESTIONS SUR LA CONSOMATION DE CIGARETTE OU AUTRE, QUESTION SENSIBLE POUVANT CHEZ CERTAINES PERSONNES MENTIONNÉ UNE CONSOMMATION PLUS BASE QUE LA REALITÉ POUR BIEN PARAITRE, SURTOUT SI ON POSE DES QUESTIONS SUCCESSIVE SUR LES MAUVAISES HABITUDES DE VIE ET DONC SOUS-ESTIMER LA VERITABLE CONSOMATION.
+#MM: 
+
+```
+
+

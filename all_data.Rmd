@@ -1,0 +1,81 @@
+---
+title: "Importation_fichier"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r cars}
+#IMPORTATION DE LA BASE DE DONNÉES 
+#2001
+HS_2001<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2001.csv",sep = ",")
+
+#2002 
+HS_2002<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2002.csv",sep = ",")
+#ECHANTILLON PLUS DE PETIT, SEMBLE DIFFÉRENT DES AUTRES BD PT AXE SUR UNE THEMATIQUE SEULEMENT
+
+
+#2003
+HS_2003<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2003.csv",sep = ",")
+
+
+#2004
+HS_2004<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2004.csv",sep = ",")
+#ECHANTILLON PLUS DE PETIT, SEMBLE DIFFÉRENT DES AUTRES BD PT AXE SUR UNE THEMATIQUE SEULEMENT
+
+
+
+#2005
+HS_2005<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2005.csv",sep = ",")
+
+
+
+#2007-2008
+HS_2007_2008<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2007_2008.csv",sep = ",")
+
+#2008-2009
+HS_2008_2009<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2008_2009.csv",sep = ",")
+#ECHANTILLON PLUS DE PETIT, SEMBLE DIFFÉRENT DES AUTRES BD PT AXE SUR UNE THEMATIQUE SEULEMENT
+
+#2009-2010
+HS_2009_2010<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2009_2010.csv",sep = ",")
+
+
+
+#2010
+HS_2010<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2010.csv",sep = ",")
+#ECHANTILON DE 62909 DONC PLUS FAIBLE QUE D'AUTRE, DONC A VOIR SI ON PREND CES DONNE OU NON SURTOUT QUE J'AI DES DONNÉES QUI INCLUT CETTE ANNEE SOIT 2009-2010 
+
+
+#2012
+HS_2012<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2012.csv",sep = ",")
+#ECHANTILON DE 61707 DONC PLUS FAIBLE QUE D'AUTRE, DONC A VOIR SI ON PREND CES DONNE OU NON 
+
+#2013-2014
+HS_2013_2014<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2013_2014.csv",sep = ",")
+
+#2014
+HS_2014<- read.csv("E:/CanD3/Projet_DragonDen/data/HS_2014.csv",sep = ",")
+#ECHANTILON DE 63522 DONC PLUS FAIBLE QUE D'AUTRE, DONC A VOIR SI ON PREND CES DONNE OU NON SURTOUT QUE J'AI DES DONNÉES QUI INCLUT CETTE ANNEE SOIT 2013-2014
+
+#2015-2016
+HS_2015_2016<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2015_2016.csv",sep = ",")
+#PAS AUTANT DE VARIABLE SUR LES TYPE DE SPORT. PAR EXEMPLE POUR LES SPORT EN ÉQUIPE, IL Y A SEULEMENT LE HOCKEY SUR GLACE
+
+#2017-2018
+HS_2017_2018<- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2017_2018.csv",sep = ",")
+#PAS AUTANT DE VARIABLE SUR LES TYPE DE SPORT. PAR EXEMPLE POUR LES SPORT EN ÉQUIPE, IL Y A SEULEMENT LE HOCKEY SUR GLACE
+
+#2019-2020
+HS_2019_2020 <- read.csv("D:/CanD3/Projet_DragonDen/data/HS_2019_2020.csv",sep = ",")
+#PAS D'INFORMATION SUR LE TYPE DE SPORT
+
+```
+
+
+

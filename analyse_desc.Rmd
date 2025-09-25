@@ -1,0 +1,689 @@
+---
+title: "Analyse descriptive"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+#IMPORTER LES TROIS BD
+#rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/data.rmd")
+#rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/variables_selectionne.rmd")
+```
+
+```{r}
+#Tableau comparant les joueurs qui respecte (ou non) les limites de recommendation d'alcool de de l'INSPQ et de Santé Canada selon le ...
+library(reshape2)
+library(dplyr)
+# Pour HS_2001_COURTE
+TAB1_TYPE_SPORT_2001 <- data_frame(dcast(HS_2001_COURTE, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB1_PROVINCE_2001 <- data_frame(dcast(HS_2001_COURTE, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB1_RACE_2001 <- data_frame(dcast(HS_2001_COURTE, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB1_EMPLOI_2001 <- data_frame(dcast(HS_2001_COURTE, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB1_SEXE_2001 <- data_frame(dcast(HS_2001_COURTE, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB1_EDUCATION_2001 <- data_frame(dcast(HS_2001_COURTE, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB1_TOTAL_REVENU_PERSONNEL_2001 <- data_frame(dcast(HS_2001_COURTE, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB1_GROUPE_AGE_2001 <- data_frame(dcast(HS_2001_COURTE, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB1_IMMIGRANT_2001 <- data_frame(dcast(HS_2001_COURTE, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB1_HANDICAP_2001 <- data_frame(dcast(HS_2001_COURTE, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+#TAB1_INSECURITE_ALIMENTAIRE_2001 <- data_frame(dcast(HS_2001_COURTE, INSECURITE_ALIMENTAIRE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "ALC_INSPQ_SC_VF")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+colnames(TAB1_TYPE_SPORT_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_PROVINCE_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_RACE_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EMPLOI_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_SEXE_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EDUCATION_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_TOTAL_REVENU_PERSONNEL_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_GROUPE_AGE_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_IMMIGRANT_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+#colnames(TAB1_HANDICAP_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+#colnames(TAB1_INSECURITE_ALIMENTAIRE_2001) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+
+
+TAB1_2001 <- rbind.data.frame(
+  TAB1_TYPE_SPORT_2001, TAB1_PROVINCE_2001, TAB1_RACE_2001, 
+  TAB1_EMPLOI_2001, TAB1_SEXE_2001, TAB1_EDUCATION_2001, 
+  TAB1_TOTAL_REVENU_PERSONNEL_2001, TAB1_GROUPE_AGE_2001, 
+  TAB1_IMMIGRANT_2001)
+TAB1_2001
+  
+# Pour HS_2007_2008_COURTE
+TAB1_TYPE_SPORT_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB1_PROVINCE_2007 <- data_frame(dcast(HS_2007_2008_COURTE, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB1_RACE_2007 <- data_frame(dcast(HS_2007_2008_COURTE, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB1_EMPLOI_2007 <- data_frame(dcast(HS_2007_2008_COURTE, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB1_SEXE_2007 <- data_frame(dcast(HS_2007_2008_COURTE, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB1_EDUCATION_2007 <- data_frame(dcast(HS_2007_2008_COURTE, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB1_TOTAL_REVENU_PERSONNEL_2007 <- data_frame(dcast(HS_2007_2008_COURTE, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB1_GROUPE_AGE_2007 <- data_frame(dcast(HS_2007_2008_COURTE, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB1_IMMIGRANT_2007 <- data_frame(dcast(HS_2007_2008_COURTE, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB1_HANDICAP_2007 <- data_frame(dcast(HS_2007_2008_COURTE, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+colnames(TAB1_TYPE_SPORT_2007_2008) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_PROVINCE_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_RACE_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EMPLOI_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_SEXE_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EDUCATION_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_TOTAL_REVENU_PERSONNEL_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_GROUPE_AGE_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_IMMIGRANT_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+#colnames(TAB1_HANDICAP_2007) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+
+
+TAB1_2007_2008 <- rbind.data.frame(TAB1_TYPE_SPORT_2007_2008, TAB1_PROVINCE_2007, TAB1_RACE_2007, 
+  TAB1_EMPLOI_2007, TAB1_SEXE_2007, TAB1_EDUCATION_2007, 
+  TAB1_TOTAL_REVENU_PERSONNEL_2007, TAB1_GROUPE_AGE_2007, 
+  TAB1_IMMIGRANT_2007)
+TAB1_2007_2008
+
+##INTERPRÉTATION 
+#	Alberta, Île-du-Prince-Édouard, Manitoba, Nouveau-Brunswick, Québec, Saskatchewan et Yukon/T.N.-O./Nunavut sont des provinces dont les personnes n'ont pas répondu à la question nbr de verre  d'alcool la semaine dernière. Cette variable a été utilisé pour créer la variable dépendante du modèle (variable dérivé). Étant donnée, cet enjeux il faudra avoir certaines nuances sur le fait de dire que l'on a étudié la population canadienne, alors que cette limite fait en sorte que l'on étudie seulement quelques provinces. 
+
+# Pour HS_2013_2014_COURTE
+TAB1_TYPE_SPORT_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB1_PROVINCE_2013 <- data_frame(dcast(HS_2013_2014_COURTE, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB1_RACE_2013 <- data_frame(dcast(HS_2013_2014_COURTE, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB1_EMPLOI_2013 <- data_frame(dcast(HS_2013_2014_COURTE, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB1_SEXE_2013 <- data_frame(dcast(HS_2013_2014_COURTE, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB1_EDUCATION_2013 <- data_frame(dcast(HS_2013_2014_COURTE, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB1_TOTAL_REVENU_PERSONNEL_2013 <- data_frame(dcast(HS_2013_2014_COURTE, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB1_GROUPE_AGE_2013 <- data_frame(dcast(HS_2013_2014_COURTE, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB1_IMMIGRANT_2013 <- data_frame(dcast(HS_2013_2014_COURTE, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB1_HANDICAP_2013 <- data_frame(dcast(HS_2013_2014_COURTE, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+#TAB1_INSECURITE_ALIMENTAIRE_2013 <- data_frame(dcast(HS_2013_2014_COURTE, INSECURITE_ALIMENTAIRE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "ALC_INSPQ_SC_VF")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+colnames(TAB1_TYPE_SPORT_2013_2014) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_PROVINCE_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_RACE_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EMPLOI_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_SEXE_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_EDUCATION_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_TOTAL_REVENU_PERSONNEL_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_GROUPE_AGE_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB1_IMMIGRANT_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+#colnames(TAB1_HANDICAP_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+#colnames(TAB1_INSECURITE_ALIMENTAIRE_2013) <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+
+
+TAB1_2013_2014 <- rbind.data.frame(TAB1_TYPE_SPORT_2013_2014, TAB1_PROVINCE_2013, TAB1_RACE_2013, 
+  TAB1_EMPLOI_2013, TAB1_SEXE_2013, TAB1_EDUCATION_2013, 
+  TAB1_TOTAL_REVENU_PERSONNEL_2013, TAB1_GROUPE_AGE_2013, 
+  TAB1_IMMIGRANT_2013)
+TAB1_2013_2014
+
+##INTERPRÉTATION 
+#	Alberta, 	Colombie-Britannique, Nouveau-Brunswick, Nouvelle-Écosse, Terre-Neuve-et-Labrador et Yukon/T.N.-O./Nunavut sont des provinces dont les personnes n'ont pas répondu à la question nbr de verre  d'alcool la semaine dernière. Cette variable a été utilisé pour créer la variable dépendante du modèle (variable dérivé). Étant donnée, cet enjeux il faudra avoir certaines nuances sur le fait de dire que l'on a étudié la population canadienne, alors que cette limite fait en sorte que l'on étudie seulement quelques provinces. 
+```
+
+
+
+
+
+```{r}
+#ENLEVER LES NA 
+#IDENTIFICATION DES EXCLUSIONS 
+library(dplyr)
+creer_variable_exclusion <- function(df) {
+df$EXCLUSION <- with(df, ifelse(
+is.na(NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO) &
+!is.na(ALC_INSPQ_SC_VF) & !is.na(PROVINCE) & !is.na(RACE) &
+!is.na(EMPLOI) & !is.na(SEXE) & !is.na(EDUCATION) &
+!is.na(TOTAL_REVENU_PERSONNEL) & !is.na(GROUPE_AGE) &
+!is.na(IMMIGRANT),
+"Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+ifelse(
+!is.na(NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO) & (
+is.na(ALC_INSPQ_SC_VF) | is.na(PROVINCE) | is.na(RACE) |
+is.na(EMPLOI) | is.na(SEXE) | is.na(EDUCATION) |
+is.na(TOTAL_REVENU_PERSONNEL) | is.na(GROUPE_AGE) |
+is.na(IMMIGRANT)
+),
+"Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+ifelse(
+is.na(NBR_FOIS_SPORT_PLUS_PRATIQUE_HEBDO) & (
+is.na(ALC_INSPQ_SC_VF) | is.na(PROVINCE) | is.na(RACE) |
+is.na(EMPLOI) | is.na(SEXE) | is.na(EDUCATION) |
+is.na(TOTAL_REVENU_PERSONNEL) | is.na(GROUPE_AGE) |
+is.na(IMMIGRANT)
+),
+"Les deux",
+"Retenu"
+)
+)
+))
+return(df)
+}
+
+
+HS_2001_COURTE <- creer_variable_exclusion(HS_2001_COURTE)
+HS_2007_2008_COURTE <- creer_variable_exclusion(HS_2007_2008_COURTE)
+HS_2013_2014_COURTE <- creer_variable_exclusion(HS_2013_2014_COURTE)
+
+
+```
+
+
+```{r}
+#ANALYSE DESCRIPTIVE : TEST DE SENSIBILITÉ POUR CEUX QUI ONT DES CATÉGORIES DE NON REPONSE OU MANQUANT ETC... À AU MOINS UNE DES VARIABLES DÉPENDANTES OU INDÉPENDANTES DES MODÈLES LOGISTIQUES 
+library(reshape2)
+
+#2001
+TAB2_ALC_INSPQ_SC_VF_2001 <- data_frame(dcast(HS_2001_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("ALC_INSPQ_SC_VF", "EXCLUSION")))
+TAB2_TYPE_SPORT_2001 <- data_frame(dcast(HS_2001_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "EXCLUSION")))
+TAB2_PROVINCE_2001 <- data_frame(dcast(HS_2001_COURTE, PROVINCE ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("PROVINCE", "EXCLUSION")))
+TAB2_RACE_2001 <- data_frame(dcast(HS_2001_COURTE, RACE ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("RACE", "EXCLUSION")))
+TAB2_EMPLOI_2001 <- data_frame(dcast(HS_2001_COURTE, EMPLOI ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EMPLOI", "EXCLUSION")))
+TAB2_SEXE_2001 <- data_frame(dcast(HS_2001_COURTE, SEXE ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("SEXE", "EXCLUSION")))
+TAB2_EDUCATION_2001 <- data_frame(dcast(HS_2001_COURTE, EDUCATION ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EDUCATION", "EXCLUSION")))
+TAB2_TOTAL_REVENU_PERSONNEL_2001 <- data_frame(dcast(HS_2001_COURTE, TOTAL_REVENU_PERSONNEL ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "EXCLUSION")))
+TAB2_GROUPE_AGE_2001 <- data_frame(dcast(HS_2001_COURTE, GROUPE_AGE ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "EXCLUSION")))
+TAB2_IMMIGRANT_2001 <- data_frame(dcast(HS_2001_COURTE, IMMIGRANT ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "EXCLUSION")))
+#TAB2_HANDICAP_2001 <- data_frame(dcast(HS_2001_COURTE, HANDICAP ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("HANDICAP", "EXCLUSION")))
+#TAB2_INSECURITE_ALIMENTAIRE_2001 <- data_frame(dcast(HS_2001_COURTE, INSECURITE_ALIMENTAIRE ~ EXCLUSION, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "EXCLUSION")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+# Mise à jour des noms de colonnes pour chaque tableau
+
+colnames(TAB2_ALC_INSPQ_SC_VF_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TYPE_SPORT_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_PROVINCE_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_RACE_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EMPLOI_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_SEXE_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EDUCATION_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TOTAL_REVENU_PERSONNEL_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_GROUPE_AGE_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_IMMIGRANT_2001) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+#colnames(TAB2_HANDICAP_2001) <- c(
+#  "Variable", 
+#  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+#  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+#  "Les deux", 
+#  "Retenu", 
+#  "All"
+#)
+
+#colnames(TAB2_INSECURITE_ALIMENTAIRE_2001) <- c(
+#  "Variable", 
+#  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle",
+#  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement",
+#  "Les deux", 
+#  "Retenu", 
+#  "All"
+#)
+
+
+TAB2_2001 <- rbind.data.frame(TAB2_ALC_INSPQ_SC_VF_2001,
+  TAB2_TYPE_SPORT_2001, TAB2_PROVINCE_2001, TAB2_RACE_2001, 
+  TAB2_EMPLOI_2001, TAB2_SEXE_2001, TAB2_EDUCATION_2001, 
+  TAB2_TOTAL_REVENU_PERSONNEL_2001, TAB2_GROUPE_AGE_2001, 
+  TAB2_IMMIGRANT_2001)
+TAB2_2001
+
+#2007_2008
+TAB2_ALC_INSPQ_SC_VF_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("ALC_INSPQ_SC_VF", "EXCLUSION")))
+TAB2_TYPE_SPORT_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "EXCLUSION")))
+TAB2_PROVINCE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, PROVINCE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "EXCLUSION")))
+TAB2_RACE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, RACE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "EXCLUSION")))
+TAB2_EMPLOI_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, EMPLOI ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "EXCLUSION")))
+TAB2_SEXE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, SEXE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "EXCLUSION")))
+TAB2_EDUCATION_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, EDUCATION ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "EXCLUSION")))
+TAB2_TOTAL_REVENU_PERSONNEL_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, TOTAL_REVENU_PERSONNEL ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "EXCLUSION")))
+TAB2_GROUPE_AGE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, GROUPE_AGE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "EXCLUSION")))
+TAB2_IMMIGRANT_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, IMMIGRANT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "EXCLUSION")))
+#TAB2_HANDICAP_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE, HANDICAP ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "EXCLUSION")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+colnames(TAB2_ALC_INSPQ_SC_VF_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TYPE_SPORT_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_PROVINCE_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_RACE_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EMPLOI_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_SEXE_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EDUCATION_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TOTAL_REVENU_PERSONNEL_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_GROUPE_AGE_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_IMMIGRANT_2007_2008) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+#colnames(TAB2_HANDICAP_2007_2008) <- c(
+#  "Variable", 
+#  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+#  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+#  "Les deux", 
+#  "Retenu", 
+#  "All"
+#)
+
+
+
+TAB2_2007_2008 <- rbind.data.frame(TAB2_ALC_INSPQ_SC_VF_2007_2008,
+  TAB2_TYPE_SPORT_2007_2008, TAB2_PROVINCE_2007_2008, TAB2_RACE_2007_2008, 
+  TAB2_EMPLOI_2007_2008, TAB2_SEXE_2007_2008, TAB2_EDUCATION_2007_2008, 
+  TAB2_TOTAL_REVENU_PERSONNEL_2007_2008, TAB2_GROUPE_AGE_2007_2008, 
+  TAB2_IMMIGRANT_2007_2008)
+TAB2_2007_2008
+
+
+#2013_2014
+TAB2_ALC_INSPQ_SC_VF_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("ALC_INSPQ_SC_VF", "EXCLUSION")))
+TAB2_TYPE_SPORT_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, TYPE_SPORT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "EXCLUSION")))
+TAB2_PROVINCE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, PROVINCE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "EXCLUSION")))
+TAB2_RACE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, RACE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "EXCLUSION")))
+TAB2_EMPLOI_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, EMPLOI ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "EXCLUSION")))
+TAB2_SEXE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, SEXE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "EXCLUSION")))
+TAB2_EDUCATION_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, EDUCATION ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "EXCLUSION")))
+TAB2_TOTAL_REVENU_PERSONNEL_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, TOTAL_REVENU_PERSONNEL ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "EXCLUSION")))
+TAB2_GROUPE_AGE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, GROUPE_AGE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "EXCLUSION")))
+TAB2_IMMIGRANT_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, IMMIGRANT ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "EXCLUSION")))
+#TAB2_HANDICAP_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, HANDICAP ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "EXCLUSION")))
+#TAB2_INSECURITE_ALIMENTAIRE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE, INSECURITE_ALIMENTAIRE ~ EXCLUSION, value.var = "ADM_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "EXCLUSION")))
+
+# Renommage des colonnes pour enlever les espaces et rendre les noms cohérents
+colnames(TAB2_ALC_INSPQ_SC_VF_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TYPE_SPORT_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_PROVINCE_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_RACE_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EMPLOI_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_SEXE_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_EDUCATION_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_TOTAL_REVENU_PERSONNEL_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_GROUPE_AGE_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+colnames(TAB2_IMMIGRANT_2013_2014) <- c(
+  "Variable", 
+  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+  "Les deux", 
+  "Retenu", 
+  "All"
+)
+
+#colnames(TAB2_HANDICAP_2013_2014) <- c(
+#  "Variable", 
+#  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+#  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+#  "Les deux", 
+#  "Retenu", 
+#  "All"
+#)
+
+#colnames(TAB2_INSECURITE_ALIMENTAIRE_2013_2014) <- c(
+#  "Variable", 
+#  "Exclusion des personnes qui n'ont pas répondu à une question concernant une variable du modèle", 
+#  "Exclusion des personnes qui ne pratiquent pas un sport de manière hebdomadaire seulement", 
+#  "Les deux", 
+#  "Retenu", 
+#  "All"
+#)
+
+
+TAB2_2013_2014 <- rbind.data.frame(TAB2_ALC_INSPQ_SC_VF_2013_2014,
+  TAB2_TYPE_SPORT_2013_2014, TAB2_PROVINCE_2013_2014, TAB2_RACE_2013_2014, 
+  TAB2_EMPLOI_2013_2014, TAB2_SEXE_2013_2014, TAB2_EDUCATION_2013_2014, 
+  TAB2_TOTAL_REVENU_PERSONNEL_2013_2014, TAB2_GROUPE_AGE_2013_2014, 
+  TAB2_IMMIGRANT_2013_2014)
+TAB2_2013_2014
+
+
+```
+
+
+
+
+
+```{r}
+#ANALYSE DESCRIPTIVE : FREQUENCE POURCENTAGE DE ALCOOL SELON LES VARIABLES X POUR CHAQUE SPORT ET SELON L'ANNÉE (2001, 2007-2008 ET 2013-2014) 
+library(reshape2)
+
+# On filtre les joueurs "Retenus" avant tout
+HS_2001_COURTE_VF <- HS_2001_COURTE[HS_2001_COURTE$EXCLUSION == "Retenu", ]
+HS_2007_2008_COURTE_VF <- HS_2007_2008_COURTE[HS_2007_2008_COURTE$EXCLUSION == "Retenu", ]
+HS_2013_2014_COURTE_VF <- HS_2013_2014_COURTE[HS_2013_2014_COURTE$EXCLUSION == "Retenu", ]
+
+#2001
+TAB3_TYPE_SPORT_2001 <- data_frame(dcast(HS_2001_COURTE_VF, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB3_PROVINCE_2001 <- data_frame(dcast(HS_2001_COURTE_VF, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB3_RACE_2001 <- data_frame(dcast(HS_2001_COURTE_VF, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB3_EMPLOI_2001 <- data_frame(dcast(HS_2001_COURTE_VF, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB3_SEXE_2001 <- data_frame(dcast(HS_2001_COURTE_VF, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB3_EDUCATION_2001 <- data_frame(dcast(HS_2001_COURTE_VF, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB3_TOTAL_REVENU_PERSONNEL_2001 <- data_frame(dcast(HS_2001_COURTE_VF, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB3_GROUPE_AGE_2001 <- data_frame(dcast(HS_2001_COURTE_VF, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB3_IMMIGRANT_2001 <- data_frame(dcast(HS_2001_COURTE_VF, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB3_HANDICAP_2001 <- data_frame(dcast(HS_2001_COURTE_VF, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+#TAB3_INSECURITE_ALIMENTAIRE_2001 <- data_frame(dcast(HS_2001_COURTE_VF, INSECURITE_ALIMENTAIRE ~ ALC_INSPQ_SC_VF, value.var = "ADMA_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "ALC_INSPQ_SC_VF")))
+
+# Renommage des colonnes
+cols_rename <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB3_TYPE_SPORT_2001) <- cols_rename
+colnames(TAB3_PROVINCE_2001) <- cols_rename
+colnames(TAB3_RACE_2001) <- cols_rename
+colnames(TAB3_EMPLOI_2001) <- cols_rename
+colnames(TAB3_SEXE_2001) <- cols_rename
+colnames(TAB3_EDUCATION_2001) <- cols_rename
+colnames(TAB3_TOTAL_REVENU_PERSONNEL_2001) <- cols_rename
+colnames(TAB3_GROUPE_AGE_2001) <- cols_rename
+colnames(TAB3_IMMIGRANT_2001) <- cols_rename
+#colnames(TAB3_HANDICAP_2001) <- cols_rename
+#colnames(TAB3_INSECURITE_ALIMENTAIRE_2001) <- cols_rename
+
+# Combinaison
+TAB3_2001 <- rbind.data.frame(
+  TAB3_TYPE_SPORT_2001, TAB3_PROVINCE_2001, TAB3_RACE_2001, 
+  TAB3_EMPLOI_2001, TAB3_SEXE_2001, TAB3_EDUCATION_2001, 
+  TAB3_TOTAL_REVENU_PERSONNEL_2001, TAB3_GROUPE_AGE_2001, 
+  TAB3_IMMIGRANT_2001)
+TAB3_2001
+
+#2007_2008
+TAB3_TYPE_SPORT_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB3_PROVINCE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB3_RACE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB3_EMPLOI_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB3_SEXE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB3_EDUCATION_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB3_TOTAL_REVENU_PERSONNEL_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB3_GROUPE_AGE_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB3_IMMIGRANT_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB3_HANDICAP_2007_2008 <- data_frame(dcast(HS_2007_2008_COURTE_VF, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+
+
+# Renommage des colonnes
+cols_rename <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB3_TYPE_SPORT_2007_2008) <- cols_rename
+colnames(TAB3_PROVINCE_2007_2008) <- cols_rename
+colnames(TAB3_RACE_2007_2008) <- cols_rename
+colnames(TAB3_EMPLOI_2007_2008) <- cols_rename
+colnames(TAB3_SEXE_2007_2008) <- cols_rename
+colnames(TAB3_EDUCATION_2007_2008) <- cols_rename
+colnames(TAB3_TOTAL_REVENU_PERSONNEL_2007_2008) <- cols_rename
+colnames(TAB3_GROUPE_AGE_2007_2008) <- cols_rename
+colnames(TAB3_IMMIGRANT_2007_2008) <- cols_rename
+#colnames(TAB3_HANDICAP_2007_2008) <- cols_rename
+
+
+# Combinaison
+TAB3_2007_2008 <- rbind.data.frame(
+  TAB3_TYPE_SPORT_2007_2008, TAB3_PROVINCE_2007_2008, TAB3_RACE_2007_2008, 
+  TAB3_EMPLOI_2007_2008, TAB3_SEXE_2007_2008, TAB3_EDUCATION_2007_2008, 
+  TAB3_TOTAL_REVENU_PERSONNEL_2007_2008, TAB3_GROUPE_AGE_2007_2008, 
+  TAB3_IMMIGRANT_2007_2008)
+TAB3_2007_2008
+
+
+#2013_2014
+TAB3_TYPE_SPORT_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, TYPE_SPORT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TYPE_SPORT", "ALC_INSPQ_SC_VF")))
+TAB3_PROVINCE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, PROVINCE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("PROVINCE", "ALC_INSPQ_SC_VF")))
+TAB3_RACE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, RACE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("RACE", "ALC_INSPQ_SC_VF")))
+TAB3_EMPLOI_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, EMPLOI ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EMPLOI", "ALC_INSPQ_SC_VF")))
+TAB3_SEXE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, SEXE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("SEXE", "ALC_INSPQ_SC_VF")))
+TAB3_EDUCATION_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, EDUCATION ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("EDUCATION", "ALC_INSPQ_SC_VF")))
+TAB3_TOTAL_REVENU_PERSONNEL_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, TOTAL_REVENU_PERSONNEL ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("TOTAL_REVENU_PERSONNEL", "ALC_INSPQ_SC_VF")))
+TAB3_GROUPE_AGE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, GROUPE_AGE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("GROUPE_AGE", "ALC_INSPQ_SC_VF")))
+TAB3_IMMIGRANT_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, IMMIGRANT ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("IMMIGRANT", "ALC_INSPQ_SC_VF")))
+#TAB3_HANDICAP_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, HANDICAP ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("HANDICAP", "ALC_INSPQ_SC_VF")))
+#TAB3_INSECURITE_ALIMENTAIRE_2013_2014 <- data_frame(dcast(HS_2013_2014_COURTE_VF, INSECURITE_ALIMENTAIRE ~ ALC_INSPQ_SC_VF, value.var = "ADM_RNO", fun.aggregate = length, margins = c("INSECURITE_ALIMENTAIRE", "ALC_INSPQ_SC_VF")))
+
+# Renommage des colonnes
+cols_rename <- c("Variable", "Non_respect_alcool", "Respect_alcool", "NA", "All")
+colnames(TAB3_TYPE_SPORT_2013_2014) <- cols_rename
+colnames(TAB3_PROVINCE_2013_2014) <- cols_rename
+colnames(TAB3_RACE_2013_2014) <- cols_rename
+colnames(TAB3_EMPLOI_2013_2014) <- cols_rename
+colnames(TAB3_SEXE_2013_2014) <- cols_rename
+colnames(TAB3_EDUCATION_2013_2014) <- cols_rename
+colnames(TAB3_TOTAL_REVENU_PERSONNEL_2013_2014) <- cols_rename
+colnames(TAB3_GROUPE_AGE_2013_2014) <- cols_rename
+colnames(TAB3_IMMIGRANT_2013_2014) <- cols_rename
+#colnames(TAB3_HANDICAP_2013_2014) <- cols_rename
+#colnames(TAB3_INSECURITE_ALIMENTAIRE_2013_2014) <- cols_rename
+
+# Combinaison
+TAB3_2013_2014 <- rbind.data.frame(
+  TAB3_TYPE_SPORT_2013_2014, TAB3_PROVINCE_2013_2014, TAB3_RACE_2013_2014, 
+  TAB3_EMPLOI_2013_2014, TAB3_SEXE_2013_2014, TAB3_EDUCATION_2013_2014, 
+  TAB3_TOTAL_REVENU_PERSONNEL_2013_2014, TAB3_GROUPE_AGE_2013_2014, 
+  TAB3_IMMIGRANT_2013_2014)
+TAB3_2013_2014
+```
+

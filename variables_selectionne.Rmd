@@ -1,0 +1,1130 @@
+---
+title: "Variables selectionnées"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r eval=FALSE, include=FALSE}
+#TABLEAU DE FREQUENCE
+freq_table <- function(data, var) {
+  tab <- data.frame(table(data[[var]], useNA = "ifany"))  # Création de la table de fréquence
+  colnames(tab) <- c(var, "Fréquence")   # Renommage des colonnes
+  tab$Pourcentage <- round(100 * tab$Fréquence / sum(tab$Fréquence), 2)  # Ajout du pourcentage
+  return(tab)
+}
+```
+
+```{r}
+#SELECTIONNER LES VARIABLES D'INTERET DE LA BD 2001  
+library(dplyr)
+LISTE_VARIABLES_2001 <- c(
+  "ADMA_RNO", "ALCA_1", "ALCA_2", "ALCA_3","ALCADWKY", "SMKA_01A","SMKADSTY","DHHAGAGE", "DHHA_SEX", "INCAG2",
+  "INCAGHH", "INCAGPER", "EDUADR04", "EDUADH04", "SDCAGCBG","GEOAGPRV","SDCAGRAC","LBFADWSS","CIHA_6G","FINAF1","SDCAFIMM",
+  "PACA_1A", "PACA_1B", "PACA_1C", "PACA_1D", "PACA_1E", "PACA_1F", "PACA_1G",
+  "PACA_1H", "PACA_1I", "PACA_1J", "PACA_1K", "PACA_1L", "PACA_1M", "PACA_1N",
+  "PACA_1O", "PACA_1P", "PACA_1Q", "PACA_1R", "PACA_1S", "PACA_1T", "PACA_1U",
+  "PACA_1V", "PACA_1W", "PACA_1X", "PACA_2A", "PACA_3A", "PACA_2B", "PACA_3B",
+  "PACA_2C", "PACA_3C", "PACA_2D", "PACA_3D", "PACA_2E", "PACA_3E", "PACA_2F",
+  "PACA_3F", "PACA_2G", "PACA_3G", "PACA_2H", "PACA_3H", "PACA_2I", "PACA_3I",
+  "PACA_2J", "PACA_3J", "PACA_2K", "PACA_3K", "PACA_2L", "PACA_3L", "PACA_2M",
+  "PACA_3M", "PACA_2N", "PACA_3N", "PACA_2O", "PACA_3O", "PACA_2P", "PACA_3P",
+  "PACA_2Q", "PACA_3Q", "PACA_2R", "PACA_3R", "PACA_2S", "PACA_3S", "PACA_2T",
+  "PACA_3T", "PACA_2U", "PACA_3U", "PACA_2W", "PACA_3W", "PACA_2X", "PACA_3X",
+  "PACA_4A", "PACA_4B", "PACA_6", "PACADEE", "PACAFLEI", "PACADFM", "PACADFR",
+  "PACAFD", "PACADPAI"
+)
+
+HS_2001_COURTE <- HS_2001 %>%
+  select(all_of(LISTE_VARIABLES_2001))
+
+#VARIABLE DÉPENDANTE 
+#ALCA_1 - A bu de l'alc. au cours/12 derniers mois 
+#ALCA_2  : Fréquence de consommation d'alcool :1 correspond à "moins d'une fois par mois", 2 à "une fois par mois", 3 à "2-3 fois par mois", 4 à "une fois par semaine", 5 à "2-3 fois par semaine", 6 à "4-6 fois par semaine", et 7 à "chaque jour". Les valeurs spéciales ont été traitées différemment : "Sans objet" (96), "Ne sait pas" (97) et "Refus" (98) ont été remplacés par des valeurs manquantes (NA) ou par des codes négatifs (-99, -98, -97) selon les besoins d'analyse, tandis que "Non déclaré" (99) a été recodé en NA sous forme textuelle.
+#ALCA_3 - Fréq. de consommation de 5 + verres
+#ALCADWKY - Nmbre. verres d'alcool - s. passé - (D) 
+
+#SMKA_01A  :  A fumé >=100 cigarettes - durant sa vie 
+#SMKADSTY - Genre de fumeur - (D) 
+
+#VARIABLE INDÉPENDANTE PRINCIALE 
+#TYPE DE SPORT : LES VARIABLES QUI COMMENCENT PAR PACA
+#NOTE : LES QUESTIONS AU SUJET DE COMBIEN DE FOIS ET LE TEMPS CONSACRÉ À L'ACTIVITÉ, ELLES ONT ÉTÉ  POSÉ EN FONCTION DES 3 DERNIÈRS MOIS AVANT DE SE FAIRE POSER LA QUESTION 
+#PACA_1A - Act./3 dern. mois - marche  
+#PACA_1B - Act./3 dern. mois - jardinage/trav. ext.  
+#PACA_1C - Act./3 dern. mois - natation  
+#PACA_1D - Act./3 dern. mois - bicyclette  
+#PACA_1E - Act./3 dern. mois - danse mod./sociale  
+#PACA_1F - Act./3 dern. mois - exerc. à la maison  
+#PACA_1G - Act./3 dern. mois - hockey sur glace  
+#PACA_1H - Act./3 dern. mois - patinage sur glace  
+#PACA_1I - Act./3 dern. mois - patin à roues align.  
+#PACA_1J - Act./3 dern. mois - jogging/course  
+#PACA_1K - Act./3 dern. mois - golf  
+#PACA_1L - Act./3 dern. mois - class d'ex. ou aero.  
+#PACA_1M - Act./3 dern. mois - ski/planche à neige  
+#PACA_1N - Act./3 dern. mois - quilles  
+#PACA_1O - Act./3 dern. mois - baseball/balle molle  
+#PACA_1P - Act./3 dern. mois - tennis  
+#PACA_1Q - Act./3 dern. mois - poids/haltères  
+#PACA_1R - Act./3 dern. mois - pêche  
+#PACA_1S - Act./3 dern. mois - volleyball  
+#PACA_1T - Act./3 dern. mois - ballon panier  
+#PACA_1U - Act./3 dern. mois - autre (#1)  
+#PACA_1V - Activité / 3 derniers mois - aucune act.  
+#PACA_1W - Act./3 dern. mois - autre (#2)  
+#PACA_1X - Act./3 dern. mois - autre (#3)  
+#PACA_2A - Nbre de fois participé - marche/exercice  
+#PACA_3A - Temps consacré - marche pour l'exercice  
+#PACA_2B - Nbre de fois participé - jardinage  
+#PACA_3B - Temps consacré - jardinage  
+#PACA_2C - Nbre de fois participé - natation  
+#PACA_3C - Temps consacré - natation  
+#PACA_2D - Nbre de fois participé - bicyclette  
+#PACA_3D - Temps consacré - bicyclette  
+#PACA_2E - Nbre de fois participé - danse mod./soc.  
+#PACA_3E - Temps consacré - danse moderne/sociale  
+#PACA_2F - Nbre de fois participé - ex. à la maison  
+#PACA_3F - Temps consacré - exercices à la maison  
+#PACA_2G - Nbre de fois participé - hockey/glace  
+#PACA_3G - Temps consacré - hockey sur glace  
+#PACA_2H - Nbre de fois participé - patinage/glace  
+#PACA_3H - Temps consacré - patinage sur glace  
+#PACA_2I - Nbre de fois part - patin à roues aligné  
+#PACA_3I - Temps consacré - patin à roues alignées  
+#PACA_2J - Nbre de fois participé - jogging/course  
+#PACA_3J - Temps consacré - jogging/course  
+#PACA_2K - Nbre de fois participé - golf  
+#PACA_3K - Temps consacré - golf  
+#PACA_2L - Nbre de fois participé - class d'ex/aero  
+#PACA_3L - Temps consacré - exercices dir./aérobie  
+#PACA_2M - Nbre de fois - ski alpin/planche à neige  
+#PACA_3M - Temps cons. - ski alpin/planche à neige  
+#PACA_2N - Nbre de fois participé - quilles  
+#PACA_3N - Temps consacré - quilles  
+#PACA_2O - Nbre fois partic. - baseball/balle molle  
+#PACA_3O - Temps consacré - baseball/balle molle  
+#PACA_2P - Nbre de fois participé - tennis  
+#PACA_3P - Temps consacré - tennis  
+#PACA_2Q - Nbre de fois participé - poids/haltères  
+#PACA_3Q - Temps consacré - poids et haltères  
+#PACA_2R - Nbre de fois participé - pêche  
+#PACA_3R - Temps consacré - pêche  
+#PACA_2S - Nbre de fois participé - volleyball  
+#PACA_3S - Temps consacré - volleyball  
+#PACA_2T - Nbre de fois participé - ballon panier  
+#PACA_3T - Temps consacré - ballon panier  
+#PACA_2U - Nbre de fois participé - autre act. (#1)  
+#PACA_3U - Temps consacré - autre activité (#1)  
+#PACA_2W - Nbre de fois participé - autre act. (#2)  
+#PACA_3W - Temps consacré - autre activité (#2)  
+#PACA_2X - Nbre de fois participé - autre act. (#3)  
+#PACA_3X - Temps consacré - autre activité (#3)  
+#PACA_4A - Nbre heures - marcher rendre trav./école  
+#PACA_4B - Nbre heures - bicycl./aller trav./école  
+#PACA_6 - Niveau d'activité physique quotidien  
+#PACADEE - Dépense d'énergie - (D)  
+#PACAFLEI - Participation à activités de loisirs  
+#PACADFM - Fréq. mens./act. phys. > 15 min. - (D)  
+#PACADFR - Fréquence - toutes act. physiques - (D)  
+#PACAFD - Participation act. Phys - > 15 min.  
+#PACADPAI - Indice de l'activité physique - (D)  
+
+#VARIABLES INDÉPENDANTE SECONDAIRE
+#DHHAGAGE - Âge - (G) 
+
+#DHHA_SEX - Sexe 
+
+#INCAG2 - Rev. total du mén. -source principale(G) 
+#INCAGHH - Rev. total/mén. de toutes sources (D, G)
+#INCAGPER - Rev. pers. total / toutes sources (D, G) 
+
+#EDUADR04 - Plus haut niveau - rép 4 niv - (D)
+#EDUADH04 - Plus haut niveau - ménage 4 niv - (D) 
+
+#SDCAGCBG - Pays de naissance - (G) 
+#SDCAFIMM - Statut d'immigrant (D) 
+
+#GEOAGPRV - Province - (G) 
+
+#SDCAGRAC - Origines culturelles / raciales - (D, G)
+
+#LBFADWSS - L'état de l'emploi sem. dern. (4) - (D) 
+
+#CIHA_6G - Rais./aucune amél. - incap./probl. santé 
+
+#FINAF1 - De l'insécurité alimentaire 
+```
+
+
+```{r, eval=FALSE, include=FALSE}
+#TABLEAU DE FREQUENCE 
+#TABLE DE FREQUENCES DES VARIABLES SELECTIONNEES
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALCA_1 <-freq_table(HS_2001_COURTE, "ALCA_1")
+FREQ_ALCA_2 <-freq_table(HS_2001_COURTE, "ALCA_2")
+FREQ_ALCA_3 <-freq_table(HS_2001_COURTE, "ALCA_3")
+FREQ_ALCADWKY <-freq_table(HS_2001_COURTE, "ALCADWKY")
+FREQ_SMKA_01A <- freq_table(HS_2001_COURTE, "SMKA_01A")
+FREQ_SMKADSTY <- freq_table(HS_2001_COURTE, "SMKADSTY")
+FREQ_DHHAGAGE <- freq_table(HS_2001_COURTE, "DHHAGAGE")
+FREQ_DHHA_SEX <- freq_table(HS_2001_COURTE, "DHHA_SEX")
+FREQ_INCAG2 <- freq_table(HS_2001_COURTE, "INCAG2")
+FREQ_INCAGHH <- freq_table(HS_2001_COURTE, "INCAGHH")
+FREQ_INCAGPER <- freq_table(HS_2001_COURTE, "INCAGPER")
+FREQ_EDUADR04 <- freq_table(HS_2001_COURTE, "EDUADR04")
+FREQ_EDUADH04 <- freq_table(HS_2001_COURTE, "EDUADH04")
+FREQ_SDCAGCBG <- freq_table(HS_2001_COURTE, "SDCAGCBG")
+FREQ_GEOAGPRV <- freq_table(HS_2001_COURTE, "GEOAGPRV")  
+FREQ_SDCAGRAC <- freq_table(HS_2001_COURTE, "SDCAGRAC")    
+FREQ_LBFADWSS <- freq_table(HS_2001_COURTE, "LBFADWSS")    
+FREQ_CIHA_6G  <- freq_table(HS_2001_COURTE, "CIHA_6G")      
+FREQ_FINAF1   <- freq_table(HS_2001_COURTE, "FINAF1") 
+FREQ_SDCAFIMM  <- freq_table(HS_2001_COURTE, "SDCAFIMM") 
+
+#VARIABLE INDEPENDANTE : PARTICIPATION SPORT 
+FREQ_PACA_1A <- freq_table(HS_2001_COURTE, "PACA_1A")
+FREQ_PACA_1B <- freq_table(HS_2001_COURTE, "PACA_1B")
+FREQ_PACA_1C <- freq_table(HS_2001_COURTE, "PACA_1C")
+FREQ_PACA_1D <- freq_table(HS_2001_COURTE, "PACA_1D")
+FREQ_PACA_1E <- freq_table(HS_2001_COURTE, "PACA_1E")
+FREQ_PACA_1F <- freq_table(HS_2001_COURTE, "PACA_1F")
+FREQ_PACA_1G <- freq_table(HS_2001_COURTE, "PACA_1G")
+FREQ_PACA_1H <- freq_table(HS_2001_COURTE, "PACA_1H")
+FREQ_PACA_1I <- freq_table(HS_2001_COURTE, "PACA_1I")
+FREQ_PACA_1J <- freq_table(HS_2001_COURTE, "PACA_1J")
+FREQ_PACA_1K <- freq_table(HS_2001_COURTE, "PACA_1K")
+FREQ_PACA_1L <- freq_table(HS_2001_COURTE, "PACA_1L")
+FREQ_PACA_1M <- freq_table(HS_2001_COURTE, "PACA_1M")
+FREQ_PACA_1N <- freq_table(HS_2001_COURTE, "PACA_1N")
+FREQ_PACA_1O <- freq_table(HS_2001_COURTE, "PACA_1O")
+FREQ_PACA_1P <- freq_table(HS_2001_COURTE, "PACA_1P")
+FREQ_PACA_1Q <- freq_table(HS_2001_COURTE, "PACA_1Q")
+FREQ_PACA_1R <- freq_table(HS_2001_COURTE, "PACA_1R")
+FREQ_PACA_1S <- freq_table(HS_2001_COURTE, "PACA_1S")
+FREQ_PACA_1T <- freq_table(HS_2001_COURTE, "PACA_1T")
+FREQ_PACA_1U <- freq_table(HS_2001_COURTE, "PACA_1U")
+FREQ_PACA_1V <- freq_table(HS_2001_COURTE, "PACA_1V")
+FREQ_PACA_1W <- freq_table(HS_2001_COURTE, "PACA_1W")
+FREQ_PACA_1X <- freq_table(HS_2001_COURTE, "PACA_1X")
+FREQ_PACA_2A <- freq_table(HS_2001_COURTE, "PACA_2A")
+FREQ_PACA_3A <- freq_table(HS_2001_COURTE, "PACA_3A")
+FREQ_PACA_2B <- freq_table(HS_2001_COURTE, "PACA_2B")
+FREQ_PACA_3B <- freq_table(HS_2001_COURTE, "PACA_3B")
+FREQ_PACA_2C <- freq_table(HS_2001_COURTE, "PACA_2C")
+FREQ_PACA_3C <- freq_table(HS_2001_COURTE, "PACA_3C")
+FREQ_PACA_2D <- freq_table(HS_2001_COURTE, "PACA_2D")
+FREQ_PACA_3D <- freq_table(HS_2001_COURTE, "PACA_3D")
+FREQ_PACA_2E <- freq_table(HS_2001_COURTE, "PACA_2E")
+FREQ_PACA_3E <- freq_table(HS_2001_COURTE, "PACA_3E")
+FREQ_PACA_2F <- freq_table(HS_2001_COURTE, "PACA_2F")
+FREQ_PACA_3F <- freq_table(HS_2001_COURTE, "PACA_3F")
+FREQ_PACA_2G <- freq_table(HS_2001_COURTE, "PACA_2G")
+FREQ_PACA_3G <- freq_table(HS_2001_COURTE, "PACA_3G")
+FREQ_PACA_2H <- freq_table(HS_2001_COURTE, "PACA_2H")
+FREQ_PACA_3H <- freq_table(HS_2001_COURTE, "PACA_3H")
+FREQ_PACA_2I <- freq_table(HS_2001_COURTE, "PACA_2I")
+FREQ_PACA_3I <- freq_table(HS_2001_COURTE, "PACA_3I")
+FREQ_PACA_2J <- freq_table(HS_2001_COURTE, "PACA_2J")
+FREQ_PACA_3J <- freq_table(HS_2001_COURTE, "PACA_3J")
+FREQ_PACA_2K <- freq_table(HS_2001_COURTE, "PACA_2K")
+FREQ_PACA_3K <- freq_table(HS_2001_COURTE, "PACA_3K")
+FREQ_PACA_2L <- freq_table(HS_2001_COURTE, "PACA_2L")
+FREQ_PACA_3L <- freq_table(HS_2001_COURTE, "PACA_3L")
+FREQ_PACA_2M <- freq_table(HS_2001_COURTE, "PACA_2M")
+FREQ_PACA_3M <- freq_table(HS_2001_COURTE, "PACA_3M")
+FREQ_PACA_2N <- freq_table(HS_2001_COURTE, "PACA_2N")
+FREQ_PACA_3N <- freq_table(HS_2001_COURTE, "PACA_3N")
+FREQ_PACA_2O <- freq_table(HS_2001_COURTE, "PACA_2O")
+FREQ_PACA_3O <- freq_table(HS_2001_COURTE, "PACA_3O")
+FREQ_PACA_2P <- freq_table(HS_2001_COURTE, "PACA_2P")
+FREQ_PACA_3P <- freq_table(HS_2001_COURTE, "PACA_3P")
+FREQ_PACA_2Q <- freq_table(HS_2001_COURTE, "PACA_2Q")
+FREQ_PACA_3Q <- freq_table(HS_2001_COURTE, "PACA_3Q")
+FREQ_PACA_2R <- freq_table(HS_2001_COURTE, "PACA_2R")
+FREQ_PACA_3R <- freq_table(HS_2001_COURTE, "PACA_3R")
+FREQ_PACA_2S <- freq_table(HS_2001_COURTE, "PACA_2S")
+FREQ_PACA_3S <- freq_table(HS_2001_COURTE, "PACA_3S")
+FREQ_PACA_2T <- freq_table(HS_2001_COURTE, "PACA_2T")
+FREQ_PACA_3T <- freq_table(HS_2001_COURTE, "PACA_3T")
+FREQ_PACA_2U <- freq_table(HS_2001_COURTE, "PACA_2U")
+FREQ_PACA_3U <- freq_table(HS_2001_COURTE, "PACA_3U")
+FREQ_PACA_2W <- freq_table(HS_2001_COURTE, "PACA_2W")
+FREQ_PACA_3W <- freq_table(HS_2001_COURTE, "PACA_3W")
+FREQ_PACA_2X <- freq_table(HS_2001_COURTE, "PACA_2X")
+FREQ_PACA_3X <- freq_table(HS_2001_COURTE, "PACA_3X")
+FREQ_PACA_4A <- freq_table(HS_2001_COURTE, "PACA_4A")
+FREQ_PACA_4B <- freq_table(HS_2001_COURTE, "PACA_4B")
+FREQ_PACA_6 <- freq_table(HS_2001_COURTE, "PACA_6")
+FREQ_PACADEE <- freq_table(HS_2001_COURTE, "PACADEE")
+FREQ_PACAFLEI <- freq_table(HS_2001_COURTE, "PACAFLEI")
+FREQ_PACADFM <- freq_table(HS_2001_COURTE, "PACADFM")
+FREQ_PACADFR <- freq_table(HS_2001_COURTE, "PACADFR")
+FREQ_PACAFD <- freq_table(HS_2001_COURTE, "PACAFD")
+FREQ_PACADPAI <- freq_table(HS_2001_COURTE, "PACADPAI")
+
+# Afficher les tableaux de fréquence
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALCA_1
+FREQ_ALCA_2
+FREQ_ALCA_3
+FREQ_ALCADWKY
+FREQ_SMKA_01A
+FREQ_SMKADSTY
+FREQ_DHHAGAGE
+FREQ_DHHA_SEX
+FREQ_INCAG2
+FREQ_INCAGHH
+FREQ_INCAGPER
+FREQ_EDUADR04
+FREQ_EDUADH04
+FREQ_SDCAGCBG
+FREQ_GEOAGPRV
+FREQ_SDCAGRAC
+FREQ_LBFADWSS
+FREQ_CIHA_6G
+FREQ_FINAF1
+FREQ_SDCAFIMM
+
+#VARIABLE INDEPENDANTE : PARTICIPATION SPORT 
+FREQ_PACA_1A
+FREQ_PACA_1B
+FREQ_PACA_1C
+FREQ_PACA_1D
+FREQ_PACA_1E
+FREQ_PACA_1F
+FREQ_PACA_1G
+FREQ_PACA_1H
+FREQ_PACA_1I
+FREQ_PACA_1J
+FREQ_PACA_1K
+FREQ_PACA_1L
+FREQ_PACA_1M
+FREQ_PACA_1N
+FREQ_PACA_1O
+FREQ_PACA_1P
+FREQ_PACA_1Q
+FREQ_PACA_1R
+FREQ_PACA_1S
+FREQ_PACA_1T
+FREQ_PACA_1U
+FREQ_PACA_1V
+FREQ_PACA_1W
+FREQ_PACA_1X
+FREQ_PACA_2A
+FREQ_PACA_3A
+FREQ_PACA_2B
+FREQ_PACA_3B
+FREQ_PACA_2C
+FREQ_PACA_3C
+FREQ_PACA_2D
+FREQ_PACA_3D
+FREQ_PACA_2E
+FREQ_PACA_3E
+FREQ_PACA_2F
+FREQ_PACA_3F
+FREQ_PACA_2G
+FREQ_PACA_3G
+FREQ_PACA_2H
+FREQ_PACA_3H
+FREQ_PACA_2I
+FREQ_PACA_3I
+FREQ_PACA_2J
+FREQ_PACA_3J
+FREQ_PACA_2K
+FREQ_PACA_3K
+FREQ_PACA_2L
+FREQ_PACA_3L
+FREQ_PACA_2M
+FREQ_PACA_3M
+FREQ_PACA_2N
+FREQ_PACA_3N
+FREQ_PACA_2O
+FREQ_PACA_3O
+FREQ_PACA_2P
+FREQ_PACA_3P
+FREQ_PACA_2Q
+FREQ_PACA_3Q
+FREQ_PACA_2R
+FREQ_PACA_3R
+FREQ_PACA_2S
+FREQ_PACA_3S
+FREQ_PACA_2T
+FREQ_PACA_3T
+FREQ_PACA_2U
+FREQ_PACA_3U
+FREQ_PACA_2W
+FREQ_PACA_3W
+FREQ_PACA_2X
+FREQ_PACA_3X
+FREQ_PACA_4A
+FREQ_PACA_4B
+FREQ_PACA_6
+FREQ_PACADEE
+FREQ_PACAFLEI
+FREQ_PACADFM
+FREQ_PACADFR
+FREQ_PACAFD
+FREQ_PACADPAI
+```
+
+```{r}
+#SELECTIONNER LES VARIABLES D'INTERET DE LA BD  2007_2008 
+library(dplyr)
+LISTE_VARIABLES_2007_2008 <- c("ADM_RNO","ALC_1","ALC_2","ALC_3","ALWDWKY","SMK_01A","SMKDSTY","DHHGAGE","DHH_SEX","INCG2","INCGHH","INCGPER","EDUDR04","EDUDH04","SDCGCBG","SDCFIMM","GEOGPRV","SDCGCGT","LBSDWSS","CIH_6G","FSCFTH", "PAC_1A", "PAC_1B", "PAC_1C", "PAC_1D", "PAC_1E", "PAC_1F", "PAC_1G","PAC_1H", "PAC_1I", "PAC_1J", "PAC_1K", "PAC_1L", "PAC_1M", "PAC_1N","PAC_1O", "PAC_1P", "PAC_1Q", "PAC_1R", "PAC_1S", "PAC_1T", "PAC_1Z","PAC_1U", "PAC_1V", "PAC_1W", "PAC_1X", "PAC_2A", "PAC_3A", "PAC_2B", "PAC_3B", "PAC_2C", "PAC_3C", "PAC_2D", "PAC_3D", "PAC_2E", "PAC_3E","PAC_2F", "PAC_3F", "PAC_2G", "PAC_3G", "PAC_2H", "PAC_3H", "PAC_2I", "PAC_3I", "PAC_2J", "PAC_3J", "PAC_2K", "PAC_3K", "PAC_2L", "PAC_3L","PAC_2M", "PAC_3M", "PAC_2N", "PAC_3N", "PAC_2O", "PAC_3O", "PAC_2P","PAC_3P", "PAC_2Q", "PAC_3Q", "PAC_2R", "PAC_3R", "PAC_2S", "PAC_3S","PAC_2T", "PAC_3T", "PAC_2Z", "PAC_3Z", "PAC_2U", "PAC_3U", "PAC_2W","PAC_3W", "PAC_2X", "PAC_3X", "PAC_7", "PAC_7A", "PAC_7B", "PAC_8","PAC_8A", "PAC_8B", "PACDLTI", "PACDTLE", "PACFLTI", "PACDEE", "PACFLEI", "PACDFM", "PACDFR", "PACFD", "PACDPAI")
+
+HS_2007_2008_COURTE <- HS_2007_2008 %>%
+  select(all_of(LISTE_VARIABLES_2007_2008))
+
+
+#VARIABLE DÉPENDANTE 
+#ALC_1 - Drank alcohol - past 12 months
+#ALC_2  -  Fréquence de consommation d'alcool :1 correspond à "moins d'une fois par mois", 2 à "une fois par mois", 3 à "2-3 fois par mois", 4 à "une fois par semaine", 5 à "2-3 fois par semaine", 6 à "4-6 fois par semaine", et 7 à "chaque jour". Les valeurs spéciales ont été traitées différemment : "Sans objet" (96), "Ne sait pas" (97) et "Refus" (98) ont été remplacés par des valeurs manquantes (NA) ou par des codes négatifs (-99, -98, -97) selon les besoins d'analyse, tandis que "Non déclaré" (99) a été recodé en NA sous forme textuelle.
+#ALC_3 - Frequency of having 5 or more drinks 
+#ALWDWKY - Weekly consumption 
+
+#SMK_01A - Smoked 100 or more cigarettes - life 
+#SMKDSTY - Type of smoker - (D) 
+
+#VARIABLE INDÉPENDANTE PRINCIALE 
+#TYPE DE SPORT : LES VARIABLES COMMENCANT PAR PAC: 
+#NOTE : LES QUESTIONS AU SUJET DE COMBIEN DE FOIS ET LE TEMPS CONSACRÉ À L'ACTIVITÉ, ELLES ONT ÉTÉ  POSÉ EN FONCTION DES 3 DERNIÈRS MOIS AVANT DE SE FAIRE POSER LA QUESTION 
+# PAC_1A - Activité/3 derniers mois - marche pour exercice
+# PAC_1B - Activité/3 derniers mois - jardinage / travaux extérieur
+# PAC_1C - Activité/3 derniers mois - natation
+# PAC_1D - Activité/3 derniers mois - bicyclette
+# PAC_1E - Activité/3 derniers mois - danse moderne / sociale
+# PAC_1F - Activité/3 derniers mois - exercices à la maison
+# PAC_1G - Activité/3 derniers mois - hockey sur glace
+# PAC_1H - Activité/3 derniers mois - patinage sur glace
+# PAC_1I - Activité/3 derniers mois - patin à roues alignées
+# PAC_1J - Activité/3 derniers mois - jogging ou course
+# PAC_1K - Activité/3 derniers mois - golf
+# PAC_1L - Activité/3 derniers mois - classe d'exercices
+# PAC_1M - Activité/3 derniers mois - ski / planche à neige
+# PAC_1N - Activité/3 derniers mois - quilles
+# PAC_1O - Activité/3 derniers mois - baseball ou balle molle
+# PAC_1P - Activité/3 derniers mois - tennis
+# PAC_1Q - Activité/3 derniers mois - poids et haltères
+# PAC_1R - Activité/3 derniers mois - pêche
+# PAC_1S - Activité/3 derniers mois - volley-ball
+# PAC_1T - Activité/3 derniers mois - basketball
+# PAC_1Z - Activité/3 derniers mois - Soccer
+# PAC_1U - Activité/3 derniers mois - Autre
+# PAC_1V - Activité/3 derniers mois - Aucune activité physique
+# PAC_1W - Activité/3 derniers mois - autre (#2)
+# PAC_1X - Activité/3 derniers mois - autre (#3)
+# PAC_2A - Nombre de fois - marche pour l'exercice
+# PAC_3A - Temps consacré - marche pour l'exercice
+# PAC_2B - Nombre de fois - jardinage / travaux extérieur
+# PAC_3B - Temps consacré - jardinage / travaux extérieur
+# PAC_2C - Nombre de fois - natation
+# PAC_3C - Temps consacré - natation
+# PAC_2D - Nombre de fois - bicyclette
+# PAC_3D - Temps consacré - bicyclette
+# PAC_2E - Nombre de fois - danse moderne / sociale
+# PAC_3E - Temps consacré - danse moderne / sociale
+# PAC_2F - Nombre de fois - exercices à la maison
+# PAC_3F - Temps consacré - exercices à la maison
+# PAC_2G - Nombre de fois - hockey sur glace
+# PAC_3G - Temps consacré - hockey sur glace
+# PAC_2H - Nombre de fois - patinage sur glace
+# PAC_3H - Temps consacré - patinage sur glace
+# PAC_2I - Nombre de fois - patin à roues alignées
+# PAC_3I - Temps consacré - patin à roues alignées
+# PAC_2J - Nombre de fois - jogging ou course
+# PAC_3J - Temps consacré - jogging ou course
+# PAC_2K - Nombre de fois - golf
+# PAC_3K - Temps consacré - golf
+# PAC_2L - Nombre de fois - classe d'exercices
+# PAC_3L - Temps consacré - classe d'exercices
+# PAC_2M - Nombre de fois - ski / planche à neige
+# PAC_3M - Temps consacré - ski / planche à neige
+# PAC_2N - Nombre de fois - quilles
+# PAC_3N - Temps consacré - quilles
+# PAC_2O - Nombre de fois - baseball / balle molle
+# PAC_3O - Temps consacré - baseball / balle molle
+# PAC_2P - Nombre de fois - tennis
+# PAC_3P - Temps consacré - tennis
+# PAC_2Q - Nombre de fois - poids et haltères
+# PAC_3Q - Temps consacré - poids et haltères
+# PAC_2R - Nombre de fois - pêche
+# PAC_3R - Temps consacré - pêche
+# PAC_2S - Nombre de fois - volley-ball
+# PAC_3S - Temps consacré - volley-ball
+# PAC_2T - Nombre de fois - basketball
+# PAC_3T - Temps consacré - basketball
+# PAC_2Z - Nombre de fois - soccer
+# PAC_3Z - Temps consacré - soccer
+# PAC_2U - Nombre de fois - autre activité (#1)
+# PAC_3U - Temps consacré - autre activité (#1)
+# PAC_2W - Nombre de fois - autre activité (#2)
+# PAC_3W - Temps consacré - autre activité (#2)
+# PAC_2X - Nombre de fois - autre activité (#3)
+# PAC_3X - Temps consacré - autre activité (#3)
+# PAC_7 - Travail ou école en marchant / 3 mois
+# PAC_7A - Nombre de fois durant les 3 mois que le R se rend au travail / école en marchant
+# PAC_7B - Temps consacré à marcher pour aller/retour au travail / école
+# PAC_8 - Travail ou école en bicyclette / 3 mois
+# PAC_8A - Nombre de fois / 3 mois / bicyclette pour le travail ou l'école
+# PAC_8B - Temps consacré - travail ou école en bicyclette
+# PACDEE - Dépense d'énergie quotidienne - (D)
+# PACFLEI - Participation - activités de loisirs - (F)
+# PACDFM - Fréquence mensuelle / activité physique > 15 minutes - (D)
+# PACDFR - Fréquence - toutes activités physiques - (D)
+# PACFD - Participation activité physique > 15 minutes - (F)
+# PACDPAI - Indice de l'activité physique - (D)
+# PACDLTI - Indicateur de l'activité physique - Loisirs et transport
+# PACDTLE - Dépenses énergétiques quotidiennes - Loisirs, transport et activités physiques
+# PACFLTI - Participation - Activité physique loisirs ou transport
+
+
+#VARIABLES INDÉPENDANTE SECONDAIRE
+#DHHGAGE - Age - (G) 
+
+#DHH_SEX - Sex 
+
+#INCG2 - Total hhld inc. - main source - (G)
+#INCGHH - Total hhld inc. from all sources - (D,G)
+#INCGPER - Total pers. inc. from all sources (D,G)  
+
+#EDUDH04 - Highest level/edu. - HH 4 levels - (D)
+#EDUDR04 - Highest level/edu. - respond. 4 levels -  
+
+#SDCGCBG - Country of birth - Canada/other - (G)
+#SDCFIMM - Immigrant - (F) 
+
+
+#GEOGPRV - Province of residence of respondent-(G) 
+
+#SDCGCGT - Cultural or racial origin - (D, G) 
+
+#LBSDWSS - Working status last week - 4 grps - (D) 
+
+#CIH_6G - Barrier improve hlth - disability 
+
+#FSCFTH - Theme module: Food security
+```
+
+```{r, eval=FALSE, include=FALSE}
+#TABLEAU DE FREQUENCE 
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALC_1 <-freq_table(HS_2007_2008_COURTE, "ALC_1")
+FREQ_ALC_2 <-freq_table(HS_2007_2008_COURTE, "ALC_2")
+FREQ_ALC_3 <-freq_table(HS_2007_2008_COURTE, "ALC_3")
+FREQ_ALWDWKY <-freq_table(HS_2007_2008_COURTE, "ALWDWKY")
+FREQ_SMK_01A <- freq_table(HS_2007_2008_COURTE, "SMK_01A")
+FREQ_SMKDSTY <- freq_table(HS_2007_2008_COURTE, "SMKDSTY")
+FREQ_DHHGAGE <- freq_table(HS_2007_2008_COURTE, "DHHGAGE")
+FREQ_DHH_SEX <- freq_table(HS_2007_2008_COURTE, "DHH_SEX")
+FREQ_INCG2 <- freq_table(HS_2007_2008_COURTE, "INCG2")
+FREQ_INCGHH <- freq_table(HS_2007_2008_COURTE, "INCGHH")
+FREQ_INCGPER <- freq_table(HS_2007_2008_COURTE, "INCGPER")
+FREQ_EDUDR04 <- freq_table(HS_2007_2008_COURTE, "EDUDR04")
+FREQ_EDUDH04 <- freq_table(HS_2007_2008_COURTE, "EDUDH04")
+FREQ_SDCGCBG <- freq_table(HS_2007_2008_COURTE, "SDCGCBG")
+FREQ_SDCFIMM <- freq_table(HS_2007_2008_COURTE, "SDCFIMM")
+FREQ_GEOGPRV <- freq_table(HS_2007_2008_COURTE, "GEOGPRV")
+FREQ_SDCGCGT <- freq_table(HS_2007_2008_COURTE, "SDCGCGT")
+FREQ_LBSDWSS <- freq_table(HS_2007_2008_COURTE, "LBSDWSS")
+FREQ_CIH_6G <- freq_table(HS_2007_2008_COURTE, "CIH_6G")
+FREQ_FSCFTH <- freq_table(HS_2007_2008_COURTE, "FSCFTH")
+
+#VARIABLE INDÉPENDANTE : PARTICIPATION SPORT 
+FREQ_PAC_1A <- freq_table(HS_2007_2008_COURTE, "PAC_1A")
+FREQ_PAC_1B <- freq_table(HS_2007_2008_COURTE, "PAC_1B")
+FREQ_PAC_1C <- freq_table(HS_2007_2008_COURTE, "PAC_1C")
+FREQ_PAC_1D <- freq_table(HS_2007_2008_COURTE, "PAC_1D")
+FREQ_PAC_1E <- freq_table(HS_2007_2008_COURTE, "PAC_1E")
+FREQ_PAC_1F <- freq_table(HS_2007_2008_COURTE, "PAC_1F")
+FREQ_PAC_1G <- freq_table(HS_2007_2008_COURTE, "PAC_1G")
+FREQ_PAC_1H <- freq_table(HS_2007_2008_COURTE, "PAC_1H")
+FREQ_PAC_1I <- freq_table(HS_2007_2008_COURTE, "PAC_1I")
+FREQ_PAC_1J <- freq_table(HS_2007_2008_COURTE, "PAC_1J")
+FREQ_PAC_1K <- freq_table(HS_2007_2008_COURTE, "PAC_1K")
+FREQ_PAC_1L <- freq_table(HS_2007_2008_COURTE, "PAC_1L")
+FREQ_PAC_1M <- freq_table(HS_2007_2008_COURTE, "PAC_1M")
+FREQ_PAC_1N <- freq_table(HS_2007_2008_COURTE, "PAC_1N")
+FREQ_PAC_1O <- freq_table(HS_2007_2008_COURTE, "PAC_1O")
+FREQ_PAC_1P <- freq_table(HS_2007_2008_COURTE, "PAC_1P")
+FREQ_PAC_1Q <- freq_table(HS_2007_2008_COURTE, "PAC_1Q")
+FREQ_PAC_1R <- freq_table(HS_2007_2008_COURTE, "PAC_1R")
+FREQ_PAC_1S <- freq_table(HS_2007_2008_COURTE, "PAC_1S")
+FREQ_PAC_1T <- freq_table(HS_2007_2008_COURTE, "PAC_1T")
+FREQ_PAC_1Z <- freq_table(HS_2007_2008_COURTE, "PAC_1Z")
+FREQ_PAC_1U <- freq_table(HS_2007_2008_COURTE, "PAC_1U")
+FREQ_PAC_1V <- freq_table(HS_2007_2008_COURTE, "PAC_1V")
+FREQ_PAC_1W <- freq_table(HS_2007_2008_COURTE, "PAC_1W")
+FREQ_PAC_1X <- freq_table(HS_2007_2008_COURTE, "PAC_1X")
+FREQ_PAC_2A <- freq_table(HS_2007_2008_COURTE, "PAC_2A")
+FREQ_PAC_3A <- freq_table(HS_2007_2008_COURTE, "PAC_3A")
+FREQ_PAC_2B <- freq_table(HS_2007_2008_COURTE, "PAC_2B")
+FREQ_PAC_3B <- freq_table(HS_2007_2008_COURTE, "PAC_3B")
+FREQ_PAC_2C <- freq_table(HS_2007_2008_COURTE, "PAC_2C")
+FREQ_PAC_3C <- freq_table(HS_2007_2008_COURTE, "PAC_3C")
+FREQ_PAC_2D <- freq_table(HS_2007_2008_COURTE, "PAC_2D")
+FREQ_PAC_3D <- freq_table(HS_2007_2008_COURTE, "PAC_3D")
+FREQ_PAC_2E <- freq_table(HS_2007_2008_COURTE, "PAC_2E")
+FREQ_PAC_3E <- freq_table(HS_2007_2008_COURTE, "PAC_3E")
+FREQ_PAC_2F <- freq_table(HS_2007_2008_COURTE, "PAC_2F")
+FREQ_PAC_3F <- freq_table(HS_2007_2008_COURTE, "PAC_3F")
+FREQ_PAC_2G <- freq_table(HS_2007_2008_COURTE, "PAC_2G")
+FREQ_PAC_3G <- freq_table(HS_2007_2008_COURTE, "PAC_3G")
+FREQ_PAC_2H <- freq_table(HS_2007_2008_COURTE, "PAC_2H")
+FREQ_PAC_3H <- freq_table(HS_2007_2008_COURTE, "PAC_3H")
+FREQ_PAC_2I <- freq_table(HS_2007_2008_COURTE, "PAC_2I")
+FREQ_PAC_3I <- freq_table(HS_2007_2008_COURTE, "PAC_3I")
+FREQ_PAC_2J <- freq_table(HS_2007_2008_COURTE, "PAC_2J")
+FREQ_PAC_3J <- freq_table(HS_2007_2008_COURTE, "PAC_3J")
+FREQ_PAC_2K <- freq_table(HS_2007_2008_COURTE, "PAC_2K")
+FREQ_PAC_3K <- freq_table(HS_2007_2008_COURTE, "PAC_3K")
+FREQ_PAC_2L <- freq_table(HS_2007_2008_COURTE, "PAC_2L")
+FREQ_PAC_3L <- freq_table(HS_2007_2008_COURTE, "PAC_3L")
+FREQ_PAC_2M <- freq_table(HS_2007_2008_COURTE, "PAC_2M")
+FREQ_PAC_3M <- freq_table(HS_2007_2008_COURTE, "PAC_3M")
+FREQ_PAC_2N <- freq_table(HS_2007_2008_COURTE, "PAC_2N")
+FREQ_PAC_3N <- freq_table(HS_2007_2008_COURTE, "PAC_3N")
+FREQ_PAC_2O <- freq_table(HS_2007_2008_COURTE, "PAC_2O")
+FREQ_PAC_3O <- freq_table(HS_2007_2008_COURTE, "PAC_3O")
+FREQ_PAC_2P <- freq_table(HS_2007_2008_COURTE, "PAC_2P")
+FREQ_PAC_3P <- freq_table(HS_2007_2008_COURTE, "PAC_3P")
+FREQ_PAC_2Q <- freq_table(HS_2007_2008_COURTE, "PAC_2Q")
+FREQ_PAC_3Q <- freq_table(HS_2007_2008_COURTE, "PAC_3Q") 
+FREQ_PAC_2R <- freq_table(HS_2007_2008_COURTE, "PAC_2R") 
+FREQ_PAC_3R <- freq_table(HS_2007_2008_COURTE, "PAC_3R") 
+FREQ_PAC_2S <- freq_table(HS_2007_2008_COURTE, "PAC_2S") 
+FREQ_PAC_3S <- freq_table(HS_2007_2008_COURTE, "PAC_3S") 
+FREQ_PAC_2T <- freq_table(HS_2007_2008_COURTE, "PAC_2T") 
+FREQ_PAC_3T <- freq_table(HS_2007_2008_COURTE, "PAC_3T") 
+FREQ_PAC_2Z <- freq_table(HS_2007_2008_COURTE, "PAC_2Z") 
+FREQ_PAC_3Z <- freq_table(HS_2007_2008_COURTE, "PAC_3Z") 
+FREQ_PAC_2U <- freq_table(HS_2007_2008_COURTE, "PAC_2U") 
+FREQ_PAC_3U <- freq_table(HS_2007_2008_COURTE, "PAC_3U") 
+FREQ_PAC_2W <- freq_table(HS_2007_2008_COURTE, "PAC_2W") 
+FREQ_PAC_3W <- freq_table(HS_2007_2008_COURTE, "PAC_3W") 
+FREQ_PAC_2X <- freq_table(HS_2007_2008_COURTE, "PAC_2X") 
+FREQ_PAC_3X <- freq_table(HS_2007_2008_COURTE, "PAC_3X") 
+FREQ_PAC_7 <- freq_table(HS_2007_2008_COURTE, "PAC_7") 
+FREQ_PAC_7A <- freq_table(HS_2007_2008_COURTE, "PAC_7A") 
+FREQ_PAC_7B <- freq_table(HS_2007_2008_COURTE, "PAC_7B") 
+FREQ_PAC_8 <- freq_table(HS_2007_2008_COURTE, "PAC_8") 
+FREQ_PAC_8A <- freq_table(HS_2007_2008_COURTE, "PAC_8A") 
+FREQ_PAC_8B <- freq_table(HS_2007_2008_COURTE, "PAC_8B") 
+FREQ_PACDLTI <- freq_table(HS_2007_2008_COURTE, "PACDLTI") 
+FREQ_PACDTLE <- freq_table(HS_2007_2008_COURTE, "PACDTLE") 
+FREQ_PACFLTI <- freq_table(HS_2007_2008_COURTE, "PACFLTI") 
+FREQ_PACDEE <- freq_table(HS_2007_2008_COURTE, "PACDEE") 
+FREQ_PACFLEI <- freq_table(HS_2007_2008_COURTE, "PACFLEI") 
+FREQ_PACDFM <- freq_table(HS_2007_2008_COURTE, "PACDFM") 
+FREQ_PACDFR <- freq_table(HS_2007_2008_COURTE, "PACDFR") 
+FREQ_PACFD <- freq_table(HS_2007_2008_COURTE, "PACFD") 
+FREQ_PACDPAI <- freq_table(HS_2007_2008_COURTE, "PACDPAI")
+
+# Afficher les tableaux de fréquence
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALC_1
+FREQ_ALC_2
+FREQ_ALC_3
+FREQ_ALWDWKY
+FREQ_SMK_01A
+FREQ_SMKDSTY
+FREQ_DHHGAGE
+FREQ_DHH_SEX
+FREQ_INCG2
+FREQ_INCGHH
+FREQ_INCGPER
+FREQ_EDUDR04
+FREQ_EDUDH04
+FREQ_SDCGCBG
+FREQ_SDCFIMM
+#VARIABLE INDÉPENDANTE : PARTICIPATION SPORT
+FREQ_PAC_1A
+FREQ_PAC_1B
+FREQ_PAC_1C
+FREQ_PAC_1D
+FREQ_PAC_1E
+FREQ_PAC_1F
+FREQ_PAC_1G
+FREQ_PAC_1H
+FREQ_PAC_1I
+FREQ_PAC_1J
+FREQ_PAC_1K
+FREQ_PAC_1L
+FREQ_PAC_1M
+FREQ_PAC_1N
+FREQ_PAC_1O
+FREQ_PAC_1P
+FREQ_PAC_1Q
+FREQ_PAC_1R
+FREQ_PAC_1S
+FREQ_PAC_1T
+FREQ_PAC_1Z
+FREQ_PAC_1U
+FREQ_PAC_1V
+FREQ_PAC_1W
+FREQ_PAC_1X
+FREQ_PAC_2A
+FREQ_PAC_3A
+FREQ_PAC_2B
+FREQ_PAC_3B
+FREQ_PAC_2C
+FREQ_PAC_3C
+FREQ_PAC_2D
+FREQ_PAC_3D
+FREQ_PAC_2E
+FREQ_PAC_3E
+FREQ_PAC_2F
+FREQ_PAC_3F
+FREQ_PAC_2G
+FREQ_PAC_3G
+FREQ_PAC_2H
+FREQ_PAC_3H
+FREQ_PAC_2I
+FREQ_PAC_3I
+FREQ_PAC_2J
+FREQ_PAC_3J
+FREQ_PAC_2K
+FREQ_PAC_3K
+FREQ_PAC_2L
+FREQ_PAC_3L
+FREQ_PAC_2M
+FREQ_PAC_3M
+FREQ_PAC_2N
+FREQ_PAC_3N
+FREQ_PAC_2O
+FREQ_PAC_3O
+FREQ_PAC_2P
+FREQ_PAC_3P
+FREQ_PAC_2Q
+FREQ_PAC_3Q
+FREQ_PAC_2R
+FREQ_PAC_3R
+FREQ_PAC_2S
+FREQ_PAC_3S
+FREQ_PAC_2T
+FREQ_PAC_3T
+FREQ_PAC_2Z
+FREQ_PAC_3Z
+FREQ_PAC_2U
+FREQ_PAC_3U
+FREQ_PAC_2W
+FREQ_PAC_3W
+FREQ_PAC_2X
+FREQ_PAC_3X
+FREQ_PAC_7
+FREQ_PAC_7A
+FREQ_PAC_7B
+FREQ_PAC_8
+FREQ_PAC_8A
+FREQ_PAC_8B
+FREQ_PACDLTI
+FREQ_PACDTLE
+FREQ_PACFLTI
+FREQ_PACDEE
+FREQ_PACFLEI
+FREQ_PACDFM
+FREQ_PACDFR
+FREQ_PACFD
+FREQ_PACDPAI
+FREQ_GEOGPRV
+FREQ_SDCGCGT
+FREQ_LBSDWSS
+FREQ_CIH_6G
+FREQ_FSCFTH
+
+```
+
+```{r}
+#SELECTIONNER LES VARIABLES D'INTERET DE LA BD 2013_2014
+library(dplyr)
+LISTE_VARIABLES_2013_2014 <- c("ADM_RNO","ALC_1","ALC_2","ALC_3","ALWDWKY","SMK_01A","SMKDSTY","DHHGAGE","DHH_SEX","INCG2","INCG7","INCGHH","INCGPER","EDUDH04","EDUDR04","SDCGCB13","SDCFIMM", "GEOGPRV","SDCGCGT","LBSDWSS","DOFSC","CIH_6G","PAC_1A", "PAC_1B", "PAC_1C", "PAC_1D", "PAC_1E", "PAC_1F", "PAC_1G","PAC_1H", "PAC_1I", "PAC_1J", "PAC_1K", "PAC_1L", "PAC_1M", "PAC_1N","PAC_1O", "PAC_1P", "PAC_1Q", "PAC_1R", "PAC_1S", "PAC_1T", "PAC_1Z","PAC_1U", "PAC_1V", "PAC_1W", "PAC_1X", "PAC_2A", "PAC_3A", "PAC_2B", "PAC_3B", "PAC_2C", "PAC_3C", "PAC_2D", "PAC_3D", "PAC_2E", "PAC_3E","PAC_2F", "PAC_3F", "PACG2G", "PAC_3G", "PAC_2H", "PAC_3H", "PAC_2I", "PAC_3I", "PAC_2J", "PAC_3J", "PAC_2K", "PAC_3K", "PAC_2L", "PAC_3L","PAC_2M", "PAC_3M", "PAC_2N", "PAC_3N", "PAC_2O", "PAC_3O", "PAC_2P","PAC_3P", "PAC_2Q", "PAC_3Q", "PAC_2R", "PAC_3R", "PAC_2S", "PAC_3S","PAC_2T", "PAC_3T", "PAC_2Z", "PAC_3Z", "PAC_2U", "PAC_3U", "PAC_2W","PAC_3W", "PAC_2X", "PAC_3X", "PAC_7", "PAC_7A", "PAC_7B", "PAC_8","PAC_8A", "PAC_8B", "PACDEE", "PACFLEI", "PACDFM", "PACDFR", "PACFD", "PACDPAI", "PACDLTI", "PACDTLE", "PACFLTI")
+
+HS_2013_2014_COURTE <- HS_2013_2014 %>%
+  select(all_of(LISTE_VARIABLES_2013_2014))
+
+#VARIABLE DÉPENDANTE 
+#ALC_1 - A bu de l'alcool - 12 mo 
+#ALC_2  : Fréquence de consommation d'alcool :1 correspond à "moins d'une fois par mois", 2 à "une fois par mois", 3 à "2-3 fois par mois", 4 à "une fois par semaine", 5 à "2-3 fois par semaine", 6 à "4-6 fois par semaine", et 7 à "chaque jour". Les valeurs spéciales ont été traitées différemment : "Sans objet" (96), "Ne sait pas" (97) et "Refus" (98) ont été remplacés par des valeurs manquantes (NA) ou par des codes négatifs (-99, -98, -97) selon les besoins d'analyse, tandis que "Non déclaré" (99) a été recodé en NA sous forme textuelle.
+#ALC_3 - Fréquence consommation 4 ( femmes ) / 5 ( hommes ) verres
+#ALWDWKY - Consommation de verre hebdomadaire 
+
+#SMK_01A - A fumé plus de 100 cigarettes - vie 
+#SMKDSTY - Genre de fumeur - (D) 
+
+#VARIABLE INDÉPENDANTE PRINCIALE 
+#TYPE DE SPORT : LES VARIABLES PAC
+#NOTE : LES QUESTIONS AU SUJET DE COMBIEN DE FOIS ET LE TEMPS CONSACRÉ À L'ACTIVITÉ, ELLES ONT ÉTÉ  POSÉ EN FONCTION DES 3 DERNIÈRS MOIS AVANT DE SE FAIRE POSER LA QUESTION 
+# PAC_1A - Activité/3 derniers mois - marche pour exercice
+# PAC_1B - Activité/3 derniers mois - jardinage / travaux extérieur
+# PAC_1C - Activité/3 derniers mois - natation
+# PAC_1D - Activité/3 derniers mois - bicyclette
+# PAC_1E - Activité/3 derniers mois - danse moderne / sociale
+# PAC_1F - Activité/3 derniers mois - exercices à la maison
+# PAC_1G - Activité/3 derniers mois - hockey sur glace
+# PAC_1H - Activité/3 derniers mois - patinage sur glace
+# PAC_1I - Activité/3 derniers mois - patin à roues alignées
+# PAC_1J - Activité/3 derniers mois - jogging ou course
+# PAC_1K - Activité/3 derniers mois - golf
+# PAC_1L - Activité/3 derniers mois - classe d'exercices
+# PAC_1M - Activité/3 derniers mois - ski / planche à neige
+# PAC_1N - Activité/3 derniers mois - quilles
+# PAC_1O - Activité/3 derniers mois - baseball ou balle molle
+# PAC_1P - Activité/3 derniers mois - tennis
+# PAC_1Q - Activité/3 derniers mois - poids et haltères
+# PAC_1R - Activité/3 derniers mois - pêche
+# PAC_1S - Activité/3 derniers mois - volley-ball
+# PAC_1T - Activité/3 derniers mois - basketball
+# PAC_1Z - Activité/3 derniers mois - Soccer
+# PAC_1U - Activité/3 derniers mois - pêche - Autre
+# PAC_1V - Activité/3 derniers mois - Aucune activité physique
+# PAC_1W - Activité/3 derniers mois - autre (#2)
+# PAC_1X - Activité/3 derniers mois - autre (#3)
+# PAC_2A - Nombre de fois - marche pour l'exercice
+# PAC_3A - Temps consacré - marche pour l'exercice
+# PAC_2B - Nombre de fois - jardinage / travaux extérieur
+# PAC_3B - Temps consacré - jardinage / travaux extérieur
+# PAC_2C - Nombre de fois - natation
+# PAC_3C - Temps consacré - natation
+# PAC_2D - Nombre de fois - bicyclette
+# PAC_3D - Temps consacré - bicyclette
+# PAC_2E - Nombre de fois - danse moderne / sociale
+# PAC_3E - Temps consacré - danse moderne / sociale
+# PAC_2F - Nombre de fois - exercices à la maison
+# PAC_3F - Temps consacré - exercices à la maison
+# PACG2G - Nombre de fois - hockey sur glace
+# PAC_3G - Temps consacré - hockey sur glace
+# PAC_2H - Nombre de fois - patinage sur glace
+# PAC_3H - Temps consacré - patinage sur glace
+# PAC_2I - Nombre de fois - patin à roues alignées
+# PAC_3I - Temps consacré - patin à roues alignées
+# PAC_2J - Nombre de fois - jogging ou course
+# PAC_3J - Temps consacré - jogging ou course
+# PAC_2K - Nombre de fois - golf
+# PAC_3K - Temps consacré - golf
+# PAC_2L - Nombre de fois - classe d'exercices
+# PAC_3L - Temps consacré - classe d'exercices
+# PAC_2M - Nombre de fois - ski / planche à neige
+# PAC_3M - Temps consacré - ski / planche à neige
+# PAC_2N - Nombre de fois - quilles
+# PAC_3N - Temps consacré - quilles
+# PAC_2O - Nombre fois participé - baseball / balle molle
+# PAC_3O - Temps consacré - baseball / balle molle
+# PAC_2P - Nombre de fois - tennis
+# PAC_3P - Temps consacré - tennis
+# PAC_2Q - Nombre de fois - poids et haltères
+# PAC_3Q - Temps consacré - poids et haltères
+# PAC_2R - Nombre de fois - pêche
+# PAC_3R - Temps consacré - pêche
+# PAC_2S - Nombre de fois - volley-ball
+# PAC_3S - Temps consacré - volley-ball
+# PAC_2T - Nombre de fois - basketball
+# PAC_3T - Temps consacré - basketball
+# PAC_2Z - Nombre de fois - soccer
+# PAC_3Z - Temps consacré - soccer
+# PAC_2U - Nombre de fois - autre activité (#1)
+# PAC_3U - Temps consacré - autre activité (#1)
+# PAC_2W - Nombre de fois - autre activité (#2)
+# PAC_3W - Temps consacré - autre activité (#2)
+# PAC_2X - Nombre de fois - autre activité (#3)
+# PAC_3X - Temps consacré - autre activité (#3)
+# PAC_7 - Travail ou école en marchant / 3 mois
+# PAC_7A - Nombre fois durant les 3 mois que le R se rend au travail / école en marchant
+# PAC_7B - Temps marcher aller / retour travail / école
+# PAC_8 - Travail ou école en bicyclette / 3 mois
+# PAC_8A - Nombre fois / 3 mois / bicycle travail ou école
+# PAC_8B - Temps consacré - travail ou école en bicyclette
+# PACDEE - Dépense d'énergie quotidienne - (D)
+# PACFLEI - Participation - activités de loisirs - (F)
+# PACDFM - Fréquence mensuelle / activité physique > 15 minutes - (D)
+# PACDFR - Fréquence - toutes activités physiques - (D)
+# PACFD - Participation activité physique > 15 minute - (F)
+# PACDPAI - Indice de l'activité physique - (D)
+# PACDLTI - Indicateur de l'activité physique - Loisirs et transport
+# PACDTLE - Dépenses énergétiques quotidiennes - Loisirs, transport et activités physiques
+# PACFLTI - Participation - Activité physique loisirs ou transport
+
+#VARIABLES INDÉPENDANTE SECONDAIRE 
+#DHHGAGE - Âge
+
+#DHH_SEX - Sexe 
+
+#INCG2 - Revenu du ménage - source principale
+#INCG7 - Revenu personnel - source principale 
+#INCGHH - Revenu total du ménage - de toutes sources - (D)
+#INCGPER - Revenu personnel - de toutes sources - (D)  
+
+
+#EDUDH04 - Le plus haut niveau d'étude. - ménage 4 niveaux - (D)
+#EDUDR04 - Le plus haut niveau d'étude. - répondant 4 niveaux - (D) 
+
+#SDCGCB13 - Pays de naissance - Canada / autre
+#SDCFIMM - Immigrant - (F) 
+
+
+
+
+
+#GEOGPRV - Province de résidence du répondant - (G)
+
+#SDCGCGT - Origines culturelles / raciales - (D, G) 
+
+#LBSDWSS - État de l'emploi la semaine dernière - 4 groupes - (D)
+
+#CIH_6G - Empêchement pour améliorer la santé - incapacité 
+
+
+#DOFSC - Module: Sécurité alimentaire
+
+```
+
+
+```{r, eval=FALSE, include=FALSE}
+#TABLEAU DE FREQUENCE
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALC_1 <- freq_table(HS_2013_2014_COURTE, "ALC_1")
+FREQ_ALC_2 <- freq_table(HS_2013_2014_COURTE, "ALC_2")
+FREQ_ALC_3 <- freq_table(HS_2013_2014_COURTE, "ALC_3")
+FREQ_ALWDWKY <- freq_table(HS_2013_2014_COURTE, "ALWDWKY")
+FREQ_SMK_01A <- freq_table(HS_2013_2014_COURTE, "SMK_01A")
+FREQ_SMKDSTY <- freq_table(HS_2013_2014_COURTE, "SMKDSTY")
+FREQ_DHHGAGE <- freq_table(HS_2013_2014_COURTE, "DHHGAGE")
+FREQ_DHH_SEX <- freq_table(HS_2013_2014_COURTE, "DHH_SEX")
+FREQ_INCG2 <- freq_table(HS_2013_2014_COURTE, "INCG2")
+FREQ_INCG7 <- freq_table(HS_2013_2014_COURTE, "INCG7")
+FREQ_INCGHH <- freq_table(HS_2013_2014_COURTE, "INCGHH")
+FREQ_INCGPER <- freq_table(HS_2013_2014_COURTE, "INCGPER")
+FREQ_EDUDH04 <- freq_table(HS_2013_2014_COURTE, "EDUDH04")
+FREQ_EDUDR04 <- freq_table(HS_2013_2014_COURTE, "EDUDR04")
+FREQ_SDCGCB13 <- freq_table(HS_2013_2014_COURTE, "SDCGCB13")
+FREQ_SDCFIMM <- freq_table(HS_2013_2014_COURTE, "SDCFIMM")
+FREQ_GEOGPRV <- freq_table(HS_2013_2014_COURTE, "GEOGPRV")     
+FREQ_SDCGCGT <- freq_table(HS_2013_2014_COURTE, "SDCGCGT")     
+FREQ_LBSDWSS <- freq_table(HS_2013_2014_COURTE, "LBSDWSS")     
+FREQ_CIH_6G  <- freq_table(HS_2013_2014_COURTE, "CIH_6G")       
+FREQ_DOFSC   <- freq_table(HS_2013_2014_COURTE, "DOFSC") 
+
+#VARIABLE INDÉPENDANTE : PARTICIPATION SPORT 
+FREQ_PAC_1A <- freq_table(HS_2013_2014_COURTE, "PAC_1A")
+FREQ_PAC_1B <- freq_table(HS_2013_2014_COURTE, "PAC_1B")
+FREQ_PAC_1C <- freq_table(HS_2013_2014_COURTE, "PAC_1C")
+FREQ_PAC_1D <- freq_table(HS_2013_2014_COURTE, "PAC_1D")
+FREQ_PAC_1E <- freq_table(HS_2013_2014_COURTE, "PAC_1E")
+FREQ_PAC_1F <- freq_table(HS_2013_2014_COURTE, "PAC_1F")
+FREQ_PAC_1G <- freq_table(HS_2013_2014_COURTE, "PAC_1G")
+FREQ_PAC_1H <- freq_table(HS_2013_2014_COURTE, "PAC_1H")
+FREQ_PAC_1I <- freq_table(HS_2013_2014_COURTE, "PAC_1I")
+FREQ_PAC_1J <- freq_table(HS_2013_2014_COURTE, "PAC_1J")
+FREQ_PAC_1K <- freq_table(HS_2013_2014_COURTE, "PAC_1K")
+FREQ_PAC_1L <- freq_table(HS_2013_2014_COURTE, "PAC_1L")
+FREQ_PAC_1M <- freq_table(HS_2013_2014_COURTE, "PAC_1M")
+FREQ_PAC_1N <- freq_table(HS_2013_2014_COURTE, "PAC_1N")
+FREQ_PAC_1O <- freq_table(HS_2013_2014_COURTE, "PAC_1O")
+FREQ_PAC_1P <- freq_table(HS_2013_2014_COURTE, "PAC_1P")
+FREQ_PAC_1Q <- freq_table(HS_2013_2014_COURTE, "PAC_1Q")
+FREQ_PAC_1R <- freq_table(HS_2013_2014_COURTE, "PAC_1R")
+FREQ_PAC_1S <- freq_table(HS_2013_2014_COURTE, "PAC_1S")
+FREQ_PAC_1T <- freq_table(HS_2013_2014_COURTE, "PAC_1T")
+FREQ_PAC_1Z <- freq_table(HS_2013_2014_COURTE, "PAC_1Z")
+FREQ_PAC_1U <- freq_table(HS_2013_2014_COURTE, "PAC_1U")
+FREQ_PAC_1V <- freq_table(HS_2013_2014_COURTE, "PAC_1V")
+FREQ_PAC_1W <- freq_table(HS_2013_2014_COURTE, "PAC_1W")
+FREQ_PAC_1X <- freq_table(HS_2013_2014_COURTE, "PAC_1X")
+FREQ_PAC_2A <- freq_table(HS_2013_2014_COURTE, "PAC_2A")
+FREQ_PAC_3A <- freq_table(HS_2013_2014_COURTE, "PAC_3A")
+FREQ_PAC_2B <- freq_table(HS_2013_2014_COURTE, "PAC_2B")
+FREQ_PAC_3B <- freq_table(HS_2013_2014_COURTE, "PAC_3B")
+FREQ_PAC_2C <- freq_table(HS_2013_2014_COURTE, "PAC_2C")
+FREQ_PAC_3C <- freq_table(HS_2013_2014_COURTE, "PAC_3C")
+FREQ_PAC_2D <- freq_table(HS_2013_2014_COURTE, "PAC_2D")
+FREQ_PAC_3D <- freq_table(HS_2013_2014_COURTE, "PAC_3D")
+FREQ_PAC_2E <- freq_table(HS_2013_2014_COURTE, "PAC_2E")
+FREQ_PAC_3E <- freq_table(HS_2013_2014_COURTE, "PAC_3E")
+FREQ_PAC_2F <- freq_table(HS_2013_2014_COURTE, "PAC_2F")
+FREQ_PAC_3F <- freq_table(HS_2013_2014_COURTE, "PAC_3F")
+FREQ_PACG2G <- freq_table(HS_2013_2014_COURTE, "PACG2G")
+FREQ_PAC_3G <- freq_table(HS_2013_2014_COURTE, "PAC_3G")
+FREQ_PAC_2H <- freq_table(HS_2013_2014_COURTE, "PAC_2H")
+FREQ_PAC_3H <- freq_table(HS_2013_2014_COURTE, "PAC_3H")
+FREQ_PAC_2I <- freq_table(HS_2013_2014_COURTE, "PAC_2I")
+FREQ_PAC_3I <- freq_table(HS_2013_2014_COURTE, "PAC_3I")
+FREQ_PAC_2J <- freq_table(HS_2013_2014_COURTE, "PAC_2J")
+FREQ_PAC_3J <- freq_table(HS_2013_2014_COURTE, "PAC_3J")
+FREQ_PAC_2K <- freq_table(HS_2013_2014_COURTE, "PAC_2K")
+FREQ_PAC_3K <- freq_table(HS_2013_2014_COURTE, "PAC_3K")
+FREQ_PAC_2L <- freq_table(HS_2013_2014_COURTE, "PAC_2L")
+FREQ_PAC_3L <- freq_table(HS_2013_2014_COURTE, "PAC_3L")
+FREQ_PAC_2M <- freq_table(HS_2013_2014_COURTE, "PAC_2M")
+FREQ_PAC_3M <- freq_table(HS_2013_2014_COURTE, "PAC_3M")
+FREQ_PAC_2N <- freq_table(HS_2013_2014_COURTE, "PAC_2N")
+FREQ_PAC_3N <- freq_table(HS_2013_2014_COURTE, "PAC_3N")
+FREQ_PAC_2O <- freq_table(HS_2013_2014_COURTE, "PAC_2O")
+FREQ_PAC_3O <- freq_table(HS_2013_2014_COURTE, "PAC_3O")
+FREQ_PAC_2P <- freq_table(HS_2013_2014_COURTE, "PAC_2P")
+FREQ_PAC_3P <- freq_table(HS_2013_2014_COURTE, "PAC_3P")
+FREQ_PAC_2Q <- freq_table(HS_2013_2014_COURTE, "PAC_2Q")
+FREQ_PAC_3Q <- freq_table(HS_2013_2014_COURTE, "PAC_3Q")
+FREQ_PAC_2R <- freq_table(HS_2013_2014_COURTE, "PAC_2R")
+FREQ_PAC_3R <- freq_table(HS_2013_2014_COURTE, "PAC_3R")
+FREQ_PAC_2S <- freq_table(HS_2013_2014_COURTE, "PAC_2S")
+FREQ_PAC_3S <- freq_table(HS_2013_2014_COURTE, "PAC_3S")
+FREQ_PAC_2T <- freq_table(HS_2013_2014_COURTE, "PAC_2T")
+FREQ_PAC_3T <- freq_table(HS_2013_2014_COURTE, "PAC_3T")
+FREQ_PAC_2Z <- freq_table(HS_2013_2014_COURTE, "PAC_2Z")
+FREQ_PAC_3Z <- freq_table(HS_2013_2014_COURTE, "PAC_3Z")
+FREQ_PAC_2U <- freq_table(HS_2013_2014_COURTE, "PAC_2U")
+FREQ_PAC_3U <- freq_table(HS_2013_2014_COURTE, "PAC_3U")
+FREQ_PAC_2W <- freq_table(HS_2013_2014_COURTE, "PAC_2W")
+FREQ_PAC_3W <- freq_table(HS_2013_2014_COURTE, "PAC_3W")
+FREQ_PAC_2X <- freq_table(HS_2013_2014_COURTE, "PAC_2X")
+FREQ_PAC_3X <- freq_table(HS_2013_2014_COURTE, "PAC_3X")
+FREQ_PAC_7 <- freq_table(HS_2013_2014_COURTE, "PAC_7")
+FREQ_PAC_7A <- freq_table(HS_2013_2014_COURTE, "PAC_7A")
+FREQ_PAC_7B <- freq_table(HS_2013_2014_COURTE, "PAC_7B")
+FREQ_PAC_8 <- freq_table(HS_2013_2014_COURTE, "PAC_8")
+FREQ_PAC_8A <- freq_table(HS_2013_2014_COURTE, "PAC_8A")
+FREQ_PAC_8B <- freq_table(HS_2013_2014_COURTE, "PAC_8B")
+FREQ_PACDLTI <- freq_table(HS_2013_2014_COURTE, "PACDLTI")
+FREQ_PACDTLE <- freq_table(HS_2013_2014_COURTE, "PACDTLE")
+FREQ_PACFLTI <- freq_table(HS_2013_2014_COURTE, "PACFLTI")
+FREQ_PACDEE <- freq_table(HS_2013_2014_COURTE, "PACDEE")
+FREQ_PACFLEI <- freq_table(HS_2013_2014_COURTE, "PACFLEI")
+FREQ_PACDFM <- freq_table(HS_2013_2014_COURTE, "PACDFM")
+FREQ_PACDFR <- freq_table(HS_2013_2014_COURTE, "PACDFR")
+FREQ_PACFD <- freq_table(HS_2013_2014_COURTE, "PACFD")
+FREQ_PACDPAI <- freq_table(HS_2013_2014_COURTE, "PACDPAI")
+
+# Afficher les tableaux de fréquence
+#VARIABLE INDÉPENDANTE : AUTRE QUE PARTICIPATION SPORT 
+FREQ_ALC_1
+FREQ_ALC_2
+FREQ_ALC_3
+FREQ_ALWDWKY
+FREQ_SMK_01A
+FREQ_SMKDSTY
+FREQ_DHHGAGE
+FREQ_DHH_SEX
+FREQ_INCG2
+FREQ_INCG7
+FREQ_INCGHH
+FREQ_INCGPER
+FREQ_EDUDH04
+FREQ_EDUDR04
+FREQ_SDCGCB13
+FREQ_SDCFIMM
+FREQ_GEOGPRV
+FREQ_SDCGCGT
+FREQ_LBSDWSS
+FREQ_CIH_6G
+FREQ_DOFSC
+
+#VARIABLE INDÉPENDANTE : PARTICIPATION SPORT 
+FREQ_PAC_1A
+FREQ_PAC_1B
+FREQ_PAC_1C
+FREQ_PAC_1D
+FREQ_PAC_1E
+FREQ_PAC_1F
+FREQ_PAC_1G
+FREQ_PAC_1H
+FREQ_PAC_1I
+FREQ_PAC_1J
+FREQ_PAC_1K
+FREQ_PAC_1L
+FREQ_PAC_1M
+FREQ_PAC_1N
+FREQ_PAC_1O
+FREQ_PAC_1P
+FREQ_PAC_1Q
+FREQ_PAC_1R
+FREQ_PAC_1S
+FREQ_PAC_1T
+FREQ_PAC_1Z
+FREQ_PAC_1U
+FREQ_PAC_1V
+FREQ_PAC_1W
+FREQ_PAC_1X
+FREQ_PAC_2A
+FREQ_PAC_3A
+FREQ_PAC_2B
+FREQ_PAC_3B
+FREQ_PAC_2C
+FREQ_PAC_3C
+FREQ_PAC_2D
+FREQ_PAC_3D
+FREQ_PAC_2E
+FREQ_PAC_3E
+FREQ_PAC_2F
+FREQ_PAC_3F
+FREQ_PACG2G
+FREQ_PAC_3G
+FREQ_PAC_2H
+FREQ_PAC_3H
+FREQ_PAC_2I
+FREQ_PAC_3I
+FREQ_PAC_2J
+FREQ_PAC_3J
+FREQ_PAC_2K
+FREQ_PAC_3K
+FREQ_PAC_2L
+FREQ_PAC_3L
+FREQ_PAC_2M
+FREQ_PAC_3M
+FREQ_PAC_2N
+FREQ_PAC_3N
+FREQ_PAC_2O
+FREQ_PAC_3O
+FREQ_PAC_2P
+FREQ_PAC_3P
+FREQ_PAC_2Q
+FREQ_PAC_3Q
+FREQ_PAC_2R
+FREQ_PAC_3R
+FREQ_PAC_2S
+FREQ_PAC_3S
+FREQ_PAC_2T
+FREQ_PAC_3T
+FREQ_PAC_2Z
+FREQ_PAC_3Z
+FREQ_PAC_2U
+FREQ_PAC_3U
+FREQ_PAC_2W
+FREQ_PAC_3W
+FREQ_PAC_2X
+FREQ_PAC_3X
+FREQ_PAC_7
+FREQ_PAC_7A
+FREQ_PAC_7B
+FREQ_PAC_8
+FREQ_PAC_8A
+FREQ_PAC_8B
+FREQ_PACDLTI
+FREQ_PACDTLE
+FREQ_PACFLTI
+FREQ_PACDEE
+FREQ_PACFLEI
+FREQ_PACDFM
+FREQ_PACDFR
+FREQ_PACFD
+FREQ_PACDPAI
+
+
+```
+
+```{r, eval=FALSE, include=FALSE}
+#EXPORTER LES 3 BD 
+#openxlsx::write.xlsx(HS_2001_COURTE, "D:/CanD3/Projet_DragonDen/data/data_short/HS_2001_COURTE.xlsx")
+#openxlsx::write.xlsx(HS_2007_2008_COURTE, "D:/CanD3/Projet_DragonDen/data/data_short/HS_2007_2008_COURTE.xlsx")
+#openxlsx::write.xlsx(HS_2013_2014_COURTE, "D:/CanD3/Projet_DragonDen/data/data_short/HS_2013_2014_COURTE.xlsx")
+
+```
+
+
+
+```
+

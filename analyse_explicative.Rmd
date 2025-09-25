@@ -1,0 +1,334 @@
+---
+title: "Analyse explicative"
+author: "MM"
+date: "2025-03-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r cars}
+#IMPORTER LES TROIS BD (LA CLÉ CORRESPOND À E MAIS PEUT CHANGER)
+rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/data.rmd")
+rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/variables_selectionne.rmd")
+rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/variables_traite.rmd")
+rmarkdown::render("D:/CanD3/Projet_DragonDen/DragonDen/programme/analyse_desc.rmd")
+
+```
+
+```{r cars}
+#DETERMINER LES CATÉGORIES DE RÉFÉRENCE 
+TEST <- data.frame(table(HS_2001_COURTE_VF$SPORT_PLUS_PRATIQUE))
+#2001
+HS_2001_COURTE_VF$ALC_INSPQ_SC_VF <- relevel(as.factor(HS_2001_COURTE_VF$ALC_INSPQ_SC_VF), ref = "Consommation Non-excessive")
+HS_2001_COURTE_VF$TYPE_SPORT <- relevel(as.factor(HS_2001_COURTE_VF$TYPE_SPORT), ref = "Group physical activities")
+HS_2001_COURTE_VF$PROVINCE <- relevel(as.factor(HS_2001_COURTE_VF$PROVINCE), ref = "Québec")
+HS_2001_COURTE_VF$RACE <- relevel(as.factor(HS_2001_COURTE_VF$RACE), ref = "Blanc(he)")
+HS_2001_COURTE_VF$EMPLOI <- relevel(as.factor(HS_2001_COURTE_VF$EMPLOI), ref = "Avoir un emploi")
+
+HS_2001_COURTE_VF$SEXE <- relevel(as.factor(HS_2001_COURTE_VF$SEXE), ref = "Hommes")
+HS_2001_COURTE_VF$EDUCATION <- relevel(as.factor(HS_2001_COURTE_VF$EDUCATION), ref = "Post-secondaire")
+HS_2001_COURTE_VF$TOTAL_REVENU_PERSONNEL <- relevel(as.factor(HS_2001_COURTE_VF$TOTAL_REVENU_PERSONNEL), ref = "80 000 $ ou plus")
+HS_2001_COURTE_VF$GROUPE_AGE <- relevel(as.factor(HS_2001_COURTE_VF$GROUPE_AGE), ref = "18-19 ans")
+HS_2001_COURTE_VF$IMMIGRANT <- relevel(as.factor(HS_2001_COURTE_VF$IMMIGRANT), ref = "Non-immigrant")
+#HS_2001_COURTE_VF$HANDICAP <- relevel(as.factor(HS_2001_COURTE_VF$HANDICAP), ref = "Non-handicap")
+#HS_2001_COURTE_VF$INSECURITE_ALIMENTAIRE <- relevel(as.factor(HS_2001_COURTE_VF$INSECURITE_ALIMENTAIRE), ref = "Sécurité alimentaire")
+
+#2007-2008
+HS_2007_2008_COURTE_VF$ALC_INSPQ_SC_VF  <- relevel(as.factor(HS_2007_2008_COURTE_VF$ALC_INSPQ_SC_VF), ref = "Consommation Non-excessive") 
+HS_2007_2008_COURTE_VF$TYPE_SPORT <- relevel(as.factor(HS_2007_2008_COURTE_VF$TYPE_SPORT), ref = "Group physical activities")
+HS_2007_2008_COURTE_VF$PROVINCE <- relevel(as.factor(HS_2007_2008_COURTE_VF$PROVINCE), ref = "Québec")
+HS_2007_2008_COURTE_VF$RACE <- relevel(as.factor(HS_2007_2008_COURTE_VF$RACE), ref = "Blanc(he)")
+HS_2007_2008_COURTE_VF$EMPLOI <- relevel(as.factor(HS_2007_2008_COURTE_VF$EMPLOI), ref = "Avoir un emploi")
+
+HS_2007_2008_COURTE_VF$SEXE <- relevel(as.factor(HS_2007_2008_COURTE_VF$SEXE), ref = "Hommes")
+HS_2007_2008_COURTE_VF$EDUCATION <- relevel(as.factor(HS_2007_2008_COURTE_VF$EDUCATION), ref = "Post-secondaire")
+HS_2007_2008_COURTE_VF$TOTAL_REVENU_PERSONNEL <- relevel(as.factor(HS_2007_2008_COURTE_VF$TOTAL_REVENU_PERSONNEL), ref = "80 000 $ ou plus")
+HS_2007_2008_COURTE_VF$GROUPE_AGE <- relevel(as.factor(HS_2007_2008_COURTE_VF$GROUPE_AGE), ref = "18-19 ans")
+HS_2007_2008_COURTE_VF$IMMIGRANT <- relevel(as.factor(HS_2007_2008_COURTE_VF$IMMIGRANT), ref = "Non-immigrant")
+#HS_2007_2008_COURTE_VF$HANDICAP <- relevel(as.factor(HS_2007_2008_COURTE_VF$HANDICAP), ref = "Non-handicap")
+#HS_2007_2008_COURTE_VF$INSECURITE_ALIMENTAIRE <- relevel(as.factor(HS_2007_2008_COURTE_VF$INSECURITE_ALIMENTAIRE), ref = "Sécurité alimentaire")
+
+#2013-2014
+HS_2013_2014_COURTE_VF$ALC_INSPQ_SC_VF  <- relevel(as.factor(HS_2013_2014_COURTE_VF$ALC_INSPQ_SC_VF), ref = "Consommation Non-excessive") 
+HS_2013_2014_COURTE_VF$TYPE_SPORT <- relevel(as.factor(HS_2013_2014_COURTE_VF$TYPE_SPORT), ref = "Group physical activities")
+HS_2013_2014_COURTE_VF$PROVINCE <- relevel(as.factor(HS_2013_2014_COURTE_VF$PROVINCE), ref = "Québec")
+HS_2013_2014_COURTE_VF$RACE <- relevel(as.factor(HS_2013_2014_COURTE_VF$RACE), ref = "Blanc(he)")
+HS_2013_2014_COURTE_VF$EMPLOI <- relevel(as.factor(HS_2013_2014_COURTE_VF$EMPLOI), ref = "Avoir un emploi")
+
+HS_2013_2014_COURTE_VF$SEXE <- relevel(as.factor(HS_2013_2014_COURTE_VF$SEXE), ref = "Hommes")
+HS_2013_2014_COURTE_VF$EDUCATION <- relevel(as.factor(HS_2013_2014_COURTE_VF$EDUCATION), ref = "Post-secondaire")
+HS_2013_2014_COURTE_VF$TOTAL_REVENU_PERSONNEL <- relevel(as.factor(HS_2013_2014_COURTE_VF$TOTAL_REVENU_PERSONNEL), ref = "80 000 $ ou plus")
+HS_2013_2014_COURTE_VF$GROUPE_AGE <- relevel(as.factor(HS_2013_2014_COURTE_VF$GROUPE_AGE), ref = "18-19 ans")
+HS_2013_2014_COURTE_VF$IMMIGRANT <- relevel(as.factor(HS_2013_2014_COURTE_VF$IMMIGRANT), ref = "Non-immigrant")
+#HS_2013_2014_COURTE_VF$HANDICAP <- relevel(as.factor(HS_2013_2014_COURTE_VF$HANDICAP), ref = "Non-handicap")
+#HS_2013_2014_COURTE_VF$INSECURITE_ALIMENTAIRE <- relevel(as.factor(HS_2013_2014_COURTE_VF$INSECURITE_ALIMENTAIRE), ref = "Sécurité alimentaire")
+
+```
+
+```{r cars}
+#BD ANNEE COMBINÉÉE 
+library(dplyr)
+library(forcats)
+
+# Définir les variables communes
+vars <- c("ALC_INSPQ_SC_VF", "TYPE_SPORT", "PROVINCE", "RACE", "EMPLOI",
+          "SEXE", "EDUCATION", "TOTAL_REVENU_PERSONNEL", "GROUPE_AGE", "IMMIGRANT")
+
+# Créer une fonction pour filtrer les colonnes et reclassifier les facteurs
+prepare_data <- function(data, annee) {
+  data <- data %>%
+    select(all_of(vars))
+}
+
+# Appliquer la fonction à chaque base
+bd_2001 <- prepare_data(HS_2001_COURTE_VF, "2001")
+bd_2007 <- prepare_data(HS_2007_2008_COURTE_VF, "2007-2008")
+bd_2013 <- prepare_data(HS_2013_2014_COURTE_VF, "2013-2014")
+
+#VARIABLE ANNEE
+bd_2001 <- bd_2001 %>%
+mutate(ANNEE = "2001")
+
+bd_2007 <- bd_2007 %>%
+mutate(ANNEE = "2007-2008")
+
+bd_2013 <- bd_2013 %>%
+mutate(ANNEE = "2013-2014")
+
+# Combiner les trois bases
+HS_2001_2014_COURTE_VF <- bind_rows(bd_2001, bd_2007, bd_2013)
+
+```
+
+```{r cars, eval=FALSE, include=FALSE}
+#TEST SEULEMENT INTERET MOINS DE 30 ANS 
+# Pour 2001
+HS_2001_COURTE_VF <- HS_2001_COURTE_VF[HS_2001_COURTE_VF$GROUPE_AGE %in% c("12-14 ans", "15-17 ans", "18-19 ans", "20-24 ans", "25-29 ans"), ]
+# Pour 2007-2008
+HS_2007_2008_COURTE_VF <- HS_2007_2008_COURTE_VF[HS_2007_2008_COURTE_VF$GROUPE_AGE %in% c("12-14 ans", "15-17 ans", "18-19 ans", "20-24 ans", "25-29 ans"), ]
+# Pour 2013-2014
+HS_2013_2014_COURTE_VF <- HS_2013_2014_COURTE_VF[HS_2013_2014_COURTE_VF$GROUPE_AGE %in% c("12-14 ans", "15-17 ans", "18-19 ans", "20-24 ans", "25-29 ans"), ]
+# Pour toutes les variables 
+HS_2001_2014_COURTE_VF <- HS_2001_2014_COURTE_VF[HS_2001_2014_COURTE_VF$GROUPE_AGE %in% c("12-14 ans", "15-17 ans", "18-19 ans", "20-24 ans", "25-29 ans"), ]
+
+
+
+```
+
+```{r cars}
+#MODELE LOGISTIQUE 
+# Charger la librairie (pas besoin de nnet ici)
+# library(nnet) # <-- plus nécessaire
+#IL FAUT UNE VARIABLE BINAIRE
+HS_2001_COURTE_VF$ALC_INSPQ_SC_RL <- ifelse(HS_2001_COURTE_VF$ALC_INSPQ_SC_VF == "Consommation Excessive",1,0)
+
+HS_2007_2008_COURTE_VF$ALC_INSPQ_SC_RL <- ifelse(HS_2007_2008_COURTE_VF$ALC_INSPQ_SC_VF == "Consommation Excessive", 1,0)
+
+HS_2013_2014_COURTE_VF$ALC_INSPQ_SC_RL <- ifelse(HS_2013_2014_COURTE_VF$ALC_INSPQ_SC_VF == "Consommation Excessive", 1,0)
+
+HS_2001_2014_COURTE_VF$ALC_INSPQ_SC_RL <- ifelse(HS_2001_2014_COURTE_VF$ALC_INSPQ_SC_VF == "Consommation Excessive", 1,0)
+
+
+# MODÈLE ALCOOL
+# 2001
+MOD_2001 <- glm(ALC_INSPQ_SC_RL ~ 
+                  TYPE_SPORT + PROVINCE + RACE + EMPLOI + SEXE + EDUCATION +
+                  TOTAL_REVENU_PERSONNEL + GROUPE_AGE + IMMIGRANT, 
+                data = HS_2001_COURTE_VF,
+                family = binomial)
+MOD_2001
+# 2007-2008
+MOD_2007_2008 <- glm(ALC_INSPQ_SC_RL ~ 
+                       TYPE_SPORT + PROVINCE + RACE + EMPLOI + SEXE + EDUCATION +
+                       TOTAL_REVENU_PERSONNEL + GROUPE_AGE + IMMIGRANT, 
+                     data = HS_2007_2008_COURTE_VF,
+                     family = binomial)
+
+# 2013-2014
+MOD_2013_2014 <- glm(ALC_INSPQ_SC_RL ~ 
+                       TYPE_SPORT + PROVINCE + RACE + EMPLOI + SEXE + EDUCATION +
+                       TOTAL_REVENU_PERSONNEL + GROUPE_AGE + IMMIGRANT, 
+                     data = HS_2013_2014_COURTE_VF,
+                     family = binomial)
+
+
+# TOUTES LES PÉRIODES 
+MOD_2001_2014 <- glm(ALC_INSPQ_SC_RL ~ 
+                       TYPE_SPORT + PROVINCE + RACE + EMPLOI + SEXE + EDUCATION +
+                       TOTAL_REVENU_PERSONNEL + GROUPE_AGE + IMMIGRANT, 
+                     data = HS_2001_2014_COURTE_VF,
+                     family = binomial)
+
+#EMBELIR LA REPRESENTATION DES RESULTATS !!!!!!
+
+# LES NA ET ÉLIMINER LES PERSONNES SANS SPORT HEBDO !!!!!!!!!!!!!!
+
+#ANALYSE DESCRIPTIVE !!!!!!!!!!!!!!
+
+```
+```{r cars}
+#TABLEAU DE REGRESSION AVEC ODD RATIO 
+#2001
+RL_2001 <- broom::tidy(MOD_2001) %>%
+  mutate(
+    odds_ratio = exp(estimate),                  # Exponentielle du coefficient = odds ratio
+    pstars = case_when(                          # Ajouter les étoiles selon p-value
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE            ~ ""
+    )
+  ) %>%
+  select(term, odds_ratio, p.value, pstars)       # Choisir les colonnes à afficher
+
+# Affichage du tableau
+print(RL_2001)
+
+#2007_2008
+RL_2007_2008 <- broom::tidy(MOD_2007_2008) %>%
+  mutate(
+    odds_ratio = exp(estimate),                  # Exponentielle du coefficient = odds ratio
+    pstars = case_when(                          # Ajouter les étoiles selon p-value
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE            ~ ""
+    )
+  ) %>%
+  select(term, odds_ratio, p.value, pstars)       # Choisir les colonnes à afficher
+
+# Affichage du tableau
+print(RL_2007_2008)
+
+
+#2013_2014
+RL_2013_2014 <- broom::tidy(MOD_2013_2014) %>%
+  mutate(
+    odds_ratio = exp(estimate),                  # Exponentielle du coefficient = odds ratio
+    pstars = case_when(                          # Ajouter les étoiles selon p-value
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE            ~ ""
+    )
+  ) %>%
+  select(term, odds_ratio, p.value, pstars)       # Choisir les colonnes à afficher
+
+# Affichage du tableau
+print(RL_2013_2014)
+
+
+#TOUTES LES PÉRIODES 
+RL_2001_2014 <- broom::tidy(MOD_2001_2014) %>%
+  mutate(
+    odds_ratio = exp(estimate),                  # Exponentielle du coefficient = odds ratio
+    pstars = case_when(                          # Ajouter les étoiles selon p-value
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE            ~ ""
+    )
+  ) %>%
+  select(term, odds_ratio, p.value, pstars)       # Choisir les colonnes à afficher
+
+# Affichage du tableau
+print(RL_2001_2014)
+
+
+
+```
+
+```{r cars}
+#GRAPHIQUE 
+library(ggplot2)
+library(dplyr)
+library(broom)
+
+
+# Préparation des données (SEULEMENT LES INFORMATIONS IMPORTANTES POUR LE GRAPHIQUE PAR EXEMPLE LES ODD-RATIO POUR LE TYPE DE SPORT)
+prepare_plot_data <- function(model, year) {
+  broom::tidy(model) %>%
+    filter(grepl("TYPE_SPORT", term)) %>%
+    mutate(
+      OR = exp(estimate),
+      CI_low = exp(estimate - 1.96 * std.error),
+      CI_high = exp(estimate + 1.96 * std.error),
+      Type_sport = gsub("TYPE_SPORT", "", term),
+      Year = year,
+      p_value_significance = case_when(
+        p.value < 0.05 ~ "Significant",
+        TRUE ~ "Not Significant"
+      )
+    ) %>%
+    select(Type_sport, OR, CI_low, CI_high, Year, p_value_significance)
+}
+
+# Appliquer aux trois modèles
+RL_2001_plot     <- prepare_plot_data(MOD_2001,     "2001")
+RL_2007_2008_plot <- prepare_plot_data(MOD_2007_2008, "2007-2008")
+RL_2013_2014_plot <- prepare_plot_data(MOD_2013_2014, "2013-2014")
+RL_2001_2014_plot <- prepare_plot_data(MOD_2001_2014, "2001-2014")
+
+#!!!!!!UNE PERIODE OU PLUSIEURS PERIODES
+#combined_data <- bind_rows(RL_2001_plot,RL_2007_2008_plot,RL_2013_2014_plot,RL_2001_2014_plot)
+combined_data <- bind_rows(RL_2001_2014_plot)
+#combined_data <- bind_rows(RL_2007_2008_plot)
+
+#image
+library(ggimage)  # Si tu préfères une image réelle
+
+# Ajouter un symbole alcool au centre de l'IC
+combined_data <- combined_data %>%
+  mutate(
+    icon_html = case_when(
+      p_value_significance == "Significant" ~ "<span style='font-size:50px; color:#e74c3c;'>🍸</span>",
+      TRUE ~ "<span style='font-size:50px; color:#2ecc71;'>🍸</span>"
+    )
+  )
+
+library(stringr)
+
+#caption_text <- paste("Source: CCHS 2007-2008")
+
+# Ici on "wrap" à 80 caractères pour que ça ne soit pas trop tassé
+#caption_text_wrapped <- str_wrap(caption_text, width = 150)
+
+# Graphique final
+# Préparer les annotations
+
+combined_data <- combined_data %>%
+  mutate(Type_sport = case_when(
+    Type_sport == "Mixed physical activities" ~ "Mixed physical activities\n(Ref. : Group physical activities)",
+    Type_sport == "Individual physical activities" ~ "Individual physical activities\n(Ref. : Group physical activities)",
+    TRUE ~ Type_sport
+  ))
+
+# Graphique
+ggplot(combined_data, aes(x = OR, y = reorder(Type_sport, OR))) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "grey50") +
+  geom_errorbarh(aes(xmin = CI_low, xmax = CI_high, color = p_value_significance), height = 0.2) +
+  ggtext::geom_richtext(aes(x = OR, label = icon_html), fill = NA, label.color = NA, size = 4.5) +
+  scale_color_manual(values = c("Significant" = "#e74c3c", "Not Significant" = "#2ecc71")) +
+  labs(
+    x       = "Odds ratio (OR)",
+    y       = "Type of physical activities") +
+  facet_wrap(~ Year) +
+  theme_minimal(base_size = 10, base_family = "Arial") +
+  theme(
+    legend.position   = "none",
+    plot.title        = element_text(face = "bold", size = 10),
+    plot.caption      = element_text(hjust = 0, size = 8)
+  ) +
+  scale_x_continuous(limits = c(0, 4))
+
+
+```
+
+
+
+
+
